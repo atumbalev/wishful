@@ -4,6 +4,25 @@ class WishlistsController < ApplicationController
   end
 
   def show
-    @wishlist = Wishlist.find(id)
+    @wishlist = Wishlist.find(params[:id])
+  end
+
+  def new
+    @wishlist = Wishlist.new
+  end
+
+  def create
+    @wishlist = Wishlist.new(wishlist_params)
+
+    if @wishlist.save
+      redirect_to @wishlist, notice: "Wishlist created!"
+    else
+      render :new, status: :unprocessable_content
+    end
+  end
+
+  private
+  def wishlist_params
+    params.expect(wishlist: [ :name, :description ])
   end
 end
