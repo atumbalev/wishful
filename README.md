@@ -45,7 +45,7 @@ Postgres service for the test job (see `.github/workflows/ci.yml`).
 
 ## Roadmap
 
-- [ ] Wishlists (CRUD)
+- [x] Wishlists (CRUD)
 - [ ] Items in a wishlist (name, link, price, notes)
 - [ ] User accounts
 - [ ] Shareable public links

@@ -1,0 +1,37 @@
+.wishlists-index {
+  .wishlist-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+    gap: 1rem;
+  }
+
+  article {
+    margin: 0;
+
+    h3 {
+      margin-bottom: 0.5rem;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    p {
+      margin: 0;
+      color: var(--pico-muted-color);
+    }
+  }
+
+  .empty-state {
+    text-align: center;
+
+    p {
+      margin-bottom: 1rem;
+    }
+  }
+}
+
+/* Keep forms at a comfortable reading width */
+.wishlist-form {
+  max-width: 36rem;
+}

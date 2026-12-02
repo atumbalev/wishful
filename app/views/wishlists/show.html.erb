@@ -1,0 +1,14 @@
+<section class="wishlist-show">
+  <%= link_to "← All wishlists", wishlists_path, class: "back-link" %>
+
+  <hgroup>
+    <h1><%= @wishlist.name %></h1>
+    <p><%= @wishlist.description.presence || "No description" %></p>
+  </hgroup>
+
+  <div class="actions">
+    <%= link_to "Edit", edit_wishlist_path(@wishlist), role: "button", class: "outline" %>
+    <%= button_to "Delete", @wishlist, method: :delete, class: "danger",
+          form: { data: { turbo_confirm: "Delete this wishlist?" } } %>
+  </div>
+</section>

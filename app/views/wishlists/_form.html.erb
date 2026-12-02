@@ -1,0 +1,20 @@
+<%= form_with model: wishlist do |form| %>
+  <label>
+    Name
+    <%= form.text_field :name, autofocus: true, placeholder: "e.g. Birthday",
+          aria: { invalid: (true if wishlist.errors.include?(:name)) } %>
+    <% if wishlist.errors.include?(:name) %>
+      <small><%= wishlist.errors.full_messages_for(:name).to_sentence %></small>
+    <% end %>
+  </label>
+
+  <label>
+    Description <span class="muted">(optional)</span>
+    <%= form.text_area :description, rows: 4, placeholder: "What is this list for?" %>
+  </label>
+
+  <div class="actions">
+    <%= form.submit %>
+    <%= link_to "Cancel", cancel_path, role: "button", class: "outline" %>
+  </div>
+<% end %>
