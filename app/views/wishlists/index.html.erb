@@ -1,11 +1,13 @@
-<h1>Wishlists</h1>
+<div class="wishlists">
+  <h1>Wishlists</h1>
 
-<% if @wishlists.any? %>
-  <ul>
-    <% @wishlists.each do |wishlist| %>
-      <li><%= wishlist.name %></li>
-    <% end %>
-  </ul>
-<% else %>
-  <p>No wishlists available!</p>
-<% end %>
+  <% if @wishlists.any? %>
+    <ul>
+      <% @wishlists.each do |wishlist| %>
+        <li><%= wishlist.name %></li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p>No wishlists available!</p>
+  <% end %>
+</div>
