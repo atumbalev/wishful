@@ -1,0 +1,14 @@
+.wishlists-index,
+.wishlist-show {
+  text-align: center;
+}
+
+.wishlists-index {
+  ul {
+    padding: 0;
+  }
+
+  li {
+    list-style: none;
+  }
+}

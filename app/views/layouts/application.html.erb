@@ -19,7 +19,10 @@
     <link rel="apple-touch-icon" href="/icon.png">
 
     <%# Pico.css classless: styles plain semantic HTML. Loaded first so app styles can override it. %>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2.1.1/css/pico.classless.min.css">
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@picocss/pico@2.1.1/css/pico.classless.min.css"
+    >
 
     <%# Includes all stylesheet files in app/assets/stylesheets %>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
@@ -27,6 +30,10 @@
   </head>
 
   <body>
+    <% flash.each do |type, message| %>
+      <output class="toast toast-<%= type %>"><%= message %></output>
+    <% end %>
+
     <main>
       <%= yield %>
     </main>

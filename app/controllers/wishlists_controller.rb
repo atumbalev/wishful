@@ -1,14 +1,18 @@
 class WishlistsController < ApplicationController
+  before_action :set_wishlist, only: %i[ show edit update destroy ]
+
   def index
     @wishlists = Wishlist.all
   end
 
   def show
-    @wishlist = Wishlist.find(params[:id])
   end
 
   def new
     @wishlist = Wishlist.new
+  end
+
+  def edit
   end
 
   def create
@@ -21,8 +25,15 @@ class WishlistsController < ApplicationController
     end
   end
 
+  def update
+    if @wishlist.update(wishlist_params)
+      redirect_to @wishlist, notice: "Wishlist updated!", status: :see_other
+    else
+      render :edit, status: :unprocessable_content
+    end
+  end
+
   def destroy
-    @wishlist = Wishlist.find(params[:id])
     @wishlist.destroy
     redirect_to wishlists_path, notice: "Wishlist deleted!", status: :see_other
   end
@@ -30,5 +41,9 @@ class WishlistsController < ApplicationController
   private
   def wishlist_params
     params.expect(wishlist: [ :name, :description ])
+  end
+
+  def set_wishlist
+    @wishlist = Wishlist.find(params[:id])
   end
 end

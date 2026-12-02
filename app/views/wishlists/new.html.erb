@@ -1,26 +1,7 @@
 <section>
   <h1>New wishlist</h1>
 
-  <%= form_with model: @wishlist do |form| %>
-    <% if @wishlist.errors.any? %>
-      <article>
-        <p>Couldn't save this wishlist:</p>
-        <ul>
-          <% @wishlist.errors.full_messages.each do |message| %>
-            <li><%= message %></li>
-          <% end %>
-        </ul>
-      </article>
-    <% end %>
-
-    <%= form.label :name %>
-    <%= form.text_field :name %>
-
-    <%= form.label :description %>
-    <%= form.text_area :description %>
-
-    <%= form.submit %>
-  <% end %>
+  <%= render "form", wishlist: @wishlist %>
 
   <%= link_to "Back to wishlists", wishlists_path %>
 </section>

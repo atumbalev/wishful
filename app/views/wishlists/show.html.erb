@@ -1,7 +1,8 @@
-<section class="wishlist">
+<section class="wishlist-show">
   <h1><%= @wishlist.name %></h1>
   <p><%= @wishlist.description %></p>
 
+  <%= link_to "Edit", edit_wishlist_path(@wishlist) %>
   <%= button_to "Delete wishlist",
   @wishlist,
   method: :delete,
