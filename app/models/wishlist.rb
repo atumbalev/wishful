@@ -1,3 +1,7 @@
 class Wishlist < ApplicationRecord
-  validates :name, presence: true, uniqueness: true
+  normalizes :name, with: ->(name) { name.strip }
+
+  validates :name, presence: true,
+                   length: { maximum: 100 },
+                   uniqueness: { case_sensitive: false }
 end
