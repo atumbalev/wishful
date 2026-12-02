@@ -2,5 +2,13 @@
   <h1><%= @wishlist.name %></h1>
   <p><%= @wishlist.description %></p>
 
+  <%= button_to "Delete wishlist",
+  @wishlist,
+  method: :delete,
+  form: {
+    data: {
+      turbo_confirm: "Delete this wishlist?",
+    },
+  } %>
   <%= link_to "Back to wishlists", wishlists_path %>
 </section>

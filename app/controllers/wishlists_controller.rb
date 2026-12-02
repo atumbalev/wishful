@@ -21,6 +21,12 @@ class WishlistsController < ApplicationController
     end
   end
 
+  def destroy
+    @wishlist = Wishlist.find(params[:id])
+    @wishlist.destroy
+    redirect_to wishlists_path, notice: "Wishlist deleted!", status: :see_other
+  end
+
   private
   def wishlist_params
     params.expect(wishlist: [ :name, :description ])
