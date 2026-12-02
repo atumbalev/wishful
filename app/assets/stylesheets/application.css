@@ -1,10 +1,77 @@
-/*
- * This is a manifest file that'll be compiled into application.css.
- *
- * With Propshaft, assets are served efficiently without preprocessing steps. You can still include
- * application-wide styles in this file, but keep in mind that CSS precedence will follow the standard
- * cascading order, meaning styles declared later in the document or manifest will override earlier ones,
- * depending on specificity.
- *
- * Consider organizing styles into separate files for maintainability.
- */
+/* App-wide styles on top of Pico.css (classless). Page styles live in their own files. */
+
+/* Page width: Pico caps header/main at fixed widths per breakpoint (510–1450px) and
+   centers them, leaving wide empty margins. Use the full width with a small gutter. */
+body > header,
+body > main {
+  max-width: none;
+  padding-inline: clamp(1rem, 3vw, 2.5rem);
+}
+
+/* Header bar: sticky, full-width, with a bottom border */
+body > header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding-block: 0.5rem;
+  margin-bottom: 1.5rem;
+  background: var(--pico-card-background-color);
+  border-bottom: 1px solid var(--pico-muted-border-color);
+
+  nav {
+    padding: 0;
+  }
+}
+
+/* Header brand */
+.brand {
+  font-weight: 700;
+  font-size: 1.25rem;
+  text-decoration: none;
+  color: var(--pico-color);
+}
+
+/* Small "← back" link above page titles */
+.back-link {
+  display: inline-block;
+  margin-bottom: 1rem;
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+.muted {
+  color: var(--pico-muted-color);
+  font-weight: normal;
+}
+
+/* Row of buttons (form submit + cancel, edit + delete) */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+
+  /* button_to wraps its button in a <form>; keep it inline */
+  form {
+    margin: 0;
+  }
+
+  input[type="submit"],
+  button,
+  [role="button"] {
+    width: auto;
+    margin: 0;
+  }
+}
+
+/* Secondary buttons: outlined instead of filled */
+[role="button"].outline {
+  background: transparent;
+  color: var(--pico-primary);
+}
+
+/* Destructive buttons */
+button.danger {
+  background: var(--pico-del-color);
+  border-color: var(--pico-del-color);
+}

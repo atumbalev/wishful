@@ -30,6 +30,17 @@
   </head>
 
   <body>
+    <header>
+      <nav>
+        <ul>
+          <li><%= link_to "Wishlist", root_path, class: "brand" %></li>
+        </ul>
+        <ul>
+          <li><%= link_to "New wishlist", new_wishlist_path, role: "button" %></li>
+        </ul>
+      </nav>
+    </header>
+
     <% flash.each do |type, message| %>
       <output class="toast toast-<%= type %>"><%= message %></output>
     <% end %>

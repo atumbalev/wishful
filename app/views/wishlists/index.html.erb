@@ -1,14 +1,22 @@
 <section class="wishlists-index">
-  <h1>Wishlists</h1>
+  <hgroup>
+    <h1>Wishlists</h1>
+    <p><%= pluralize(@wishlists.size, "wishlist") %></p>
+  </hgroup>
 
   <% if @wishlists.any? %>
-    <ul>
+    <div class="wishlist-grid">
       <% @wishlists.each do |wishlist| %>
-        <li><%= link_to wishlist.name, wishlist_path(wishlist) %></li>
+        <article>
+          <h3><%= link_to wishlist.name, wishlist %></h3>
+          <p><%= truncate(wishlist.description, length: 100).presence || "No description" %></p>
+        </article>
       <% end %>
-    </ul>
+    </div>
   <% else %>
-    <p>No wishlists available!</p>
+    <article class="empty-state">
+      <p>You don't have any wishlists yet.</p>
+      <%= link_to "Create your first wishlist", new_wishlist_path, role: "button" %>
+    </article>
   <% end %>
-  <%= link_to "New wishlist", new_wishlist_path %>
 </section>

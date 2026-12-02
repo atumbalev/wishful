@@ -1,7 +1,6 @@
-<section>
+<section class="wishlist-form">
+  <%= link_to "← All wishlists", wishlists_path, class: "back-link" %>
   <h1>New wishlist</h1>
 
-  <%= render "form", wishlist: @wishlist %>
-
-  <%= link_to "Back to wishlists", wishlists_path %>
+  <%= render "form", wishlist: @wishlist, cancel_path: wishlists_path %>
 </section>
