@@ -1,13 +1,13 @@
-<div class="wishlists">
+<section class="wishlists">
   <h1>Wishlists</h1>
 
   <% if @wishlists.any? %>
     <ul>
       <% @wishlists.each do |wishlist| %>
-        <li><%= wishlist.name %></li>
+        <li><%= link_to wishlist.name, wishlist_path(wishlist) %></li>
       <% end %>
     </ul>
   <% else %>
     <p>No wishlists available!</p>
   <% end %>
-</div>
+</section>
