@@ -4,14 +4,20 @@ module ItemsHelper
     number_to_currency(price, unit: "€")
   end
 
-  # "lego.com" for https://www.lego.com/..., nil for blank or non-http(s) URLs,
-  # so views only ever link to real web pages (never `javascript:` and the like)
-  def item_host(item)
+  # The item's url if it's a real http(s) link, otherwise nil. Views link to this,
+  # never to item.url directly, so a `javascript:` url can't become a clickable link.
+  def shop_url(item)
     return if item.url.blank?
 
     uri = URI.parse(item.url)
-    uri.host&.delete_prefix("www.") if uri.is_a?(URI::HTTP)
+    uri.to_s if uri.is_a?(URI::HTTP) && uri.host.present?
   rescue URI::InvalidURIError
     nil
+  end
+
+  # "lego.com" for https://www.lego.com/..., nil when there's no valid shop url
+  def item_host(item)
+    url = shop_url(item)
+    URI.parse(url).host.delete_prefix("www.") if url
   end
 end

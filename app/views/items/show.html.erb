@@ -11,7 +11,7 @@
 
     <% if (host = item_host(@item)) %>
       <%= link_to "View on #{host} ↗",
-                  @item.url,
+                  shop_url(@item),
                   target: "_blank",
                   rel: "noopener",
                   role: "button",
