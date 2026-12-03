@@ -1,0 +1,34 @@
+<section class="item-show">
+  <%= link_to "Back to #{@wishlist.name}", @wishlist, class: "back-link" %>
+
+  <article>
+    <div class="item-title">
+      <h1><%= @item.name %></h1>
+      <% unless @item.price.nil? %>
+        <span class="price-tag large"><%= format_price(@item.price) %></span>
+      <% end %>
+    </div>
+
+    <% if (host = item_host(@item)) %>
+      <%= link_to "View on #{host} ↗",
+                  shop_url(@item),
+                  target: "_blank",
+                  rel: "noopener",
+                  role: "button",
+                  class: "outline shop-link" %>
+    <% end %>
+
+    <% if @item.note.present? %>
+      <div class="item-note"><%= simple_format(@item.note) %></div>
+    <% end %>
+
+    <footer class="actions">
+      <%= link_to "Edit", edit_wishlist_item_path(@wishlist, @item), role: "button", class: "outline" %>
+      <%= button_to "Delete",
+                    [@wishlist, @item],
+                    method: :delete,
+                    class: "danger",
+                    form: { data: { turbo_confirm: "Delete this item?" } } %>
+    </footer>
+  </article>
+</section>

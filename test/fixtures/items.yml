@@ -1,0 +1,12 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+lego:
+  wishlist: christmas
+  name: LEGO Botanical set
+  url: https://www.lego.com
+  price: 49.99
+  note: The tuxedo cat one
+
+book:
+  wishlist: birthday
+  name: Project Hail Mary

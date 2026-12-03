@@ -61,6 +61,8 @@ body > header {
   [role="button"] {
     width: auto;
     margin: 0;
+    padding: 0.5rem 1.1rem; /* a bit more compact than Pico's default */
+    font-size: 0.95rem;
   }
 }
 

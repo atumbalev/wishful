@@ -1,4 +1,6 @@
 class Wishlist < ApplicationRecord
+  has_many :items, dependent: :destroy
+
   normalizes :name, with: ->(name) { name.strip }
 
   validates :name, presence: true,
