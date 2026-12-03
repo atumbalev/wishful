@@ -1,0 +1,8 @@
+<%# Links to the parent pages, e.g. Wishlists / Birthday. Pico styles nav[aria-label=breadcrumb]. %>
+<nav aria-label="breadcrumb">
+  <ul>
+    <% crumbs.each do |label, path| %>
+      <li><%= link_to label, path %></li>
+    <% end %>
+  </ul>
+</nav>

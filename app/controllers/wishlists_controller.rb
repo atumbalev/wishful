@@ -2,7 +2,7 @@ class WishlistsController < ApplicationController
   before_action :set_wishlist, only: %i[ show edit update destroy ]
 
   def index
-    @wishlists = Wishlist.all
+    @wishlists = Wishlist.includes(:items) # cards show item counts; load items in one query
   end
 
   def show

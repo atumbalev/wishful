@@ -1,11 +1,12 @@
-<section class="item-show">
-  <%= link_to "Back to #{@wishlist.name}", @wishlist, class: "back-link" %>
+<section class="narrow">
+  <%= render "shared/breadcrumb",
+             crumbs: [ [ "Wishlists", wishlists_path ], [ @wishlist.name, @wishlist ] ] %>
 
   <article>
     <div class="item-title">
       <h1><%= @item.name %></h1>
       <% unless @item.price.nil? %>
-        <span class="price-tag large"><%= format_price(@item.price) %></span>
+        <span class="price-tag"><%= format_price(@item.price) %></span>
       <% end %>
     </div>
 
@@ -25,7 +26,7 @@
     <footer class="actions">
       <%= link_to "Edit", edit_wishlist_item_path(@wishlist, @item), role: "button", class: "outline" %>
       <%= button_to "Delete",
-                    [@wishlist, @item],
+                    [ @wishlist, @item ],
                     method: :delete,
                     class: "danger",
                     form: { data: { turbo_confirm: "Delete this item?" } } %>
