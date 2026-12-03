@@ -39,11 +39,11 @@
           <li><%= link_to "New wishlist", new_wishlist_path, role: "button" %></li>
         </ul>
       </nav>
-    </header>
 
-    <% flash.each do |type, message| %>
-      <output class="toast toast-<%= type %>"><%= message %></output>
-    <% end %>
+      <% flash.each do |type, message| %>
+        <output class="toast toast-<%= type %>"><%= message %></output>
+      <% end %>
+    </header>
 
     <main>
       <%= yield %>
