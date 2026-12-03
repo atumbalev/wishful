@@ -47,7 +47,13 @@ Postgres service for the test job (see `.github/workflows/ci.yml`).
 
 - [x] Wishlists (CRUD)
 - [x] Items in a wishlist (name, link, price, notes)
-- [ ] User accounts
-- [ ] Shareable public links
+- [ ] User accounts (Rails 8 authentication)
+- [ ] Deploy to Render + Neon
+- [ ] Continuous deployment: pushes to `main` deploy automatically once CI passes
+- [ ] Item categories (tech, tops, bottoms, shoes, …) with a size for clothes and shoes
+- [ ] User preferences: clothing and shoe sizes
+- [ ] Prefill item sizes from the owner's preferences
 - [ ] Friends can reserve items (hidden from the owner)
+- [ ] Shareable public links
 - [ ] Live updates with Turbo
+- [ ] JSON API (`Api::V1`) for a React client
