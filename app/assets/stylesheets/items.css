@@ -1,0 +1,165 @@
+/* Wishlist page: title + description on the left, edit/delete on the right */
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+
+  hgroup {
+    margin: 0;
+  }
+}
+
+/* "Items · 3 items · €129.97 total" + Add item button */
+.items-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+
+  h2 {
+    margin: 0;
+    font-size: 1.25rem;
+
+    .muted {
+      margin-left: 0.5rem;
+      font-size: 0.9rem;
+    }
+  }
+
+  [role="button"] {
+    width: auto;
+    margin: 0;
+  }
+}
+
+/* Item rows: each row is one big link */
+.item-list {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0;
+  margin: 0;
+
+  li {
+    list-style: none; /* Pico sets `ul li { list-style: square }` */
+    margin: 0;
+  }
+}
+
+.item-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.875rem 1.125rem;
+  border: 1px solid var(--pico-muted-border-color);
+  border-radius: var(--pico-border-radius);
+  background: var(--pico-card-background-color);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+
+  &:hover,
+  &:focus-visible {
+    border-color: var(--pico-primary);
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.06);
+    transform: translateY(-1px);
+  }
+}
+
+.item-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-width: 0; /* lets long text truncate instead of pushing the price off-screen */
+
+  strong {
+    color: var(--pico-color);
+  }
+
+  small {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+/* Price pill, used in the list and on the item page */
+.price-tag {
+  flex-shrink: 0;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--pico-primary) 12%, transparent);
+  color: var(--pico-primary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+
+  &.large {
+    padding: 0.35rem 0.9rem;
+    font-size: 1.125rem;
+  }
+}
+
+.items-empty {
+  padding: 2.5rem 1rem;
+  border: 2px dashed var(--pico-muted-border-color);
+  border-radius: var(--pico-border-radius);
+  text-align: center;
+
+  p {
+    color: var(--pico-muted-color);
+  }
+}
+
+/* Item page */
+.item-show {
+  max-width: 48rem;
+  margin-inline: auto; /* centered column; the back link above the card lines up with it */
+
+  /* Pico's card shadow has a ~6rem blur, which shows as a big grey halo; use a plain border */
+  article {
+    margin: 0;
+    box-shadow: none;
+    border: 1px solid var(--pico-muted-border-color);
+  }
+
+  /* title on the left, price pill on the right */
+  .item-title {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+
+    h1 {
+      margin: 0;
+    }
+  }
+
+  .shop-link {
+    width: auto;
+    margin-bottom: 1.25rem;
+  }
+
+  .item-note {
+    padding-left: 1rem;
+    border-left: 3px solid var(--pico-muted-border-color);
+    color: var(--pico-muted-color);
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
+/* Item new/edit forms: same width as the wishlist forms */
+.item-form {
+  max-width: 36rem;
+  margin-inline: auto;
+}

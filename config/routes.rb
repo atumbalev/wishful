@@ -11,6 +11,8 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   # root "posts#index"
-  resources :wishlists
+  resources :wishlists do
+    resources :items, except: %i[index]
+  end
   root "wishlists#index"
 end

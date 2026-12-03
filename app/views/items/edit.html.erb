@@ -1,0 +1,6 @@
+<section class="item-form">
+  <%= link_to "Back to #{@wishlist.name}", @wishlist, class: "back-link" %>
+  <h1>Edit item</h1>
+
+  <%= render "form", wishlist: @wishlist, item: @item, cancel_path: @wishlist %>
+</section>
