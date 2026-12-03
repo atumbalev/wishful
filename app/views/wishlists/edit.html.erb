@@ -1,6 +1,24 @@
-<section class="wishlist-form">
-  <%= link_to "Back to #{@wishlist.name_was}", @wishlist, class: "back-link" %>
+<section class="narrow">
+  <%# name_was: if a rename fails validation, @wishlist.name holds the rejected value %>
+  <%= render "shared/breadcrumb",
+             crumbs: [ [ "Wishlists", wishlists_path ], [ @wishlist.name_was, @wishlist ] ] %>
   <h1>Edit wishlist</h1>
 
-  <%= render "form", wishlist: @wishlist, cancel_path: @wishlist %>
+  <article>
+    <%= render "form", wishlist: @wishlist, cancel_path: @wishlist %>
+  </article>
+
+  <div class="danger-zone">
+    <p>
+      <strong>Delete this wishlist</strong><br>
+      <span class="muted">Its items are deleted too.</span>
+    </p>
+    <div class="actions">
+      <%= button_to "Delete wishlist",
+                    @wishlist,
+                    method: :delete,
+                    class: "danger",
+                    form: { data: { turbo_confirm: "Delete this wishlist and all its items?" } } %>
+    </div>
+  </div>
 </section>

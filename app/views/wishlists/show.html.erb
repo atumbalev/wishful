@@ -1,59 +1,42 @@
-<section class="wishlist-show">
-  <%= link_to "All wishlists", wishlists_path, class: "back-link" %>
+<%# No breadcrumb here: its only crumb would be "Wishlists", the same page the brand links to %>
+<div class="page-head">
+  <hgroup>
+    <h1><%= @wishlist.name %></h1>
+    <% if @wishlist.description.present? %>
+      <p><%= @wishlist.description %></p>
+    <% end %>
+    <% if @wishlist.items.any? %>
+      <p class="muted head-meta"><%= wishlist_summary(@wishlist) %></p>
+    <% end %>
+  </hgroup>
 
-  <div class="page-header">
-    <hgroup>
-      <h1><%= @wishlist.name %></h1>
-      <p><%= @wishlist.description.presence || "No description" %></p>
-    </hgroup>
-
-    <div class="actions">
-      <%= link_to "Edit", edit_wishlist_path(@wishlist), role: "button", class: "outline" %>
-      <%= button_to "Delete",
-                    @wishlist,
-                    method: :delete,
-                    class: "danger",
-                    form: { data: { turbo_confirm: "Delete this wishlist and all its items?" } } %>
-    </div>
+  <div class="actions">
+    <%= link_to "Edit", edit_wishlist_path(@wishlist), role: "button", class: "outline" %>
+    <%= link_to "Add item", new_wishlist_item_path(@wishlist), role: "button" %>
   </div>
+</div>
 
-  <% if @wishlist.items.any? %>
-    <div class="items-header">
-      <h2>
-        Items
-        <span class="muted">
-          <%= pluralize(@wishlist.items.size, "item") %>
-          <% total = @wishlist.items.sum(:price) %>
-          <% if total.positive? %>· <%= format_price(total) %> total<% end %>
-        </span>
-      </h2>
-      <%= link_to "Add item", new_wishlist_item_path(@wishlist), role: "button" %>
-    </div>
-
-    <ul class="item-list">
-      <% @wishlist.items.each do |item| %>
-        <li>
-          <%= link_to [@wishlist, item], class: "item-row" do %>
-            <div class="item-main">
-              <strong><%= item.name %></strong>
-              <% host = item_host(item) %>
-              <% if host || item.note.present? %>
-                <small class="muted">
-                  <%= [host, item.note.presence&.truncate(80)].compact.join(" · ") %>
-                </small>
-              <% end %>
-            </div>
-            <% unless item.price.nil? %>
-              <span class="price-tag"><%= format_price(item.price) %></span>
-            <% end %>
+<% if @wishlist.items.any? %>
+  <div class="cards">
+    <% @wishlist.items.each do |item| %>
+      <%= link_to [ @wishlist, item ], class: "card" do %>
+        <div class="card-head">
+          <h3><%= item.name %></h3>
+          <% unless item.price.nil? %>
+            <span class="price-tag"><%= format_price(item.price) %></span>
           <% end %>
-        </li>
+        </div>
+        <% if item.note.present? %>
+          <p class="muted clamp"><%= item.note %></p>
+        <% end %>
+        <% if (host = item_host(item)) %>
+          <small class="muted card-meta"><%= host %></small>
+        <% end %>
       <% end %>
-    </ul>
-  <% else %>
-    <div class="items-empty">
-      <p>No items yet. What's on the list?</p>
-      <%= link_to "Add the first item", new_wishlist_item_path(@wishlist), role: "button" %>
-    </div>
-  <% end %>
-</section>
+    <% end %>
+  </div>
+<% else %>
+  <div class="empty">
+    <p>No items yet. Add the first one with <strong>Add item</strong>.</p>
+  </div>
+<% end %>

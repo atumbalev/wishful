@@ -1,22 +1,28 @@
-<section class="wishlists-index">
+<div class="page-head">
   <hgroup>
     <h1>Wishlists</h1>
-    <p><%= pluralize(@wishlists.size, "wishlist") %></p>
+    <p class="muted head-meta"><%= pluralize(@wishlists.size, "wishlist") %></p>
   </hgroup>
 
-  <% if @wishlists.any? %>
-    <div class="wishlist-grid">
-      <% @wishlists.each do |wishlist| %>
-        <article>
-          <h3><%= link_to wishlist.name, wishlist %></h3>
-          <p><%= truncate(wishlist.description, length: 100).presence || "No description" %></p>
-        </article>
+  <div class="actions">
+    <%= link_to "New wishlist", new_wishlist_path, role: "button" %>
+  </div>
+</div>
+
+<% if @wishlists.any? %>
+  <div class="cards">
+    <% @wishlists.each do |wishlist| %>
+      <%= link_to wishlist, class: "card" do %>
+        <h3><%= wishlist.name %></h3>
+        <% if wishlist.description.present? %>
+          <p class="muted clamp"><%= wishlist.description %></p>
+        <% end %>
+        <small class="muted card-meta"><%= wishlist_summary(wishlist) %></small>
       <% end %>
-    </div>
-  <% else %>
-    <article class="empty-state">
-      <p>You don't have any wishlists yet.</p>
-      <%= link_to "Create your first wishlist", new_wishlist_path, role: "button" %>
-    </article>
-  <% end %>
-</section>
+    <% end %>
+  </div>
+<% else %>
+  <div class="empty">
+    <p>No wishlists yet. Start one with <strong>New wishlist</strong>.</p>
+  </div>
+<% end %>
