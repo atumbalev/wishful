@@ -34,4 +34,5 @@
 /* Keep forms at a comfortable reading width */
 .wishlist-form {
   max-width: 36rem;
+  margin-inline: auto;
 }
