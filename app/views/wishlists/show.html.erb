@@ -29,8 +29,9 @@
         <% if item.note.present? %>
           <p class="muted clamp"><%= item.note %></p>
         <% end %>
-        <% if (host = item_host(item)) %>
-          <small class="muted card-meta"><%= host %></small>
+        <% meta = [ ("Size #{item.size}" if item.size.present?), item_host(item) ].compact %>
+        <% if meta.any? %>
+          <small class="muted card-meta"><%= meta.join(" · ") %></small>
         <% end %>
       <% end %>
     <% end %>

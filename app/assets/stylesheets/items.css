@@ -17,6 +17,10 @@
   }
 }
 
+.item-size {
+  margin-bottom: 1.25rem;
+}
+
 .shop-link {
   width: auto;
   margin-bottom: 1.25rem;
@@ -32,12 +36,12 @@
   }
 }
 
-/* Item form: link and price side by side when there's room */
+/* Item form: price and size side by side when there's room */
 .field-row {
   display: grid;
   gap: 0 1rem;
 
   @media (min-width: 36rem) {
-    grid-template-columns: 2fr 1fr;
+    grid-template-columns: 1fr 1fr;
   }
 }

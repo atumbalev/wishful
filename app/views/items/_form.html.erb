@@ -10,12 +10,12 @@
     <% end %>
   </label>
 
-  <div class="field-row">
-    <label>
-      Link <span class="muted">(optional)</span>
-      <%= form.url_field :url, placeholder: "https://www.lego.com/…" %>
-    </label>
+  <label>
+    Link <span class="muted">(optional)</span>
+    <%= form.url_field :url, placeholder: "https://www.lego.com/…" %>
+  </label>
 
+  <div class="field-row">
     <label>
       Price <span class="muted">(optional)</span>
       <%= form.number_field :price,
@@ -27,11 +27,16 @@
         <small><%= item.errors.full_messages_for(:price).to_sentence %></small>
       <% end %>
     </label>
+
+    <label>
+      Size <span class="muted">(optional)</span>
+      <%= form.text_field :size, placeholder: "M, 42, 10.5 US…" %>
+    </label>
   </div>
 
   <label>
     Note <span class="muted">(optional)</span>
-    <%= form.text_area :note, rows: 3, placeholder: "Size, color, which one exactly…" %>
+    <%= form.text_area :note, rows: 3, placeholder: "Color, which one exactly…" %>
   </label>
 
   <div class="actions form-actions">
