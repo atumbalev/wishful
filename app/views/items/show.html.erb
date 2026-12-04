@@ -10,6 +10,10 @@
       <% end %>
     </div>
 
+    <% if @item.size.present? %>
+      <p class="item-size"><span class="muted">Size</span> <strong><%= @item.size %></strong></p>
+    <% end %>
+
     <% if (host = item_host(@item)) %>
       <%= link_to "View on #{host} ↗",
                   shop_url(@item),

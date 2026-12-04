@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_02_225659) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_04_093430) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -22,6 +22,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_225659) do
     t.text "note"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "size"
     t.index ["wishlist_id"], name: "index_items_on_wishlist_id"
     t.check_constraint "price >= 0::numeric", name: "items_price_non_negative"
   end
