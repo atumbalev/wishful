@@ -5,6 +5,7 @@ lego:
   name: LEGO Botanical set
   url: https://www.lego.com
   price: 49.99
+  size: Large
   note: The tuxedo cat one
 
 book:

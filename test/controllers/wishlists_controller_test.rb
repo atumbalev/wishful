@@ -24,6 +24,13 @@ class WishlistsControllerTest < ActionDispatch::IntegrationTest
     assert_select "h1", @wishlist.name
   end
 
+  test "show lists the items with their size and shop" do
+    get wishlist_url(wishlists(:christmas))
+
+    assert_select ".card h3", "LEGO Botanical set"
+    assert_select ".card-meta", "Size Large · lego.com"
+  end
+
   test "show returns 404 for an unknown id" do
     get wishlist_url(id: "00000000-0000-0000-0000-000000000000")
 
