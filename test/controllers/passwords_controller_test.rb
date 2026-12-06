@@ -1,7 +1,7 @@
 require "test_helper"
 
 class PasswordsControllerTest < ActionDispatch::IntegrationTest
-  setup { @user = User.take }
+  setup { @user = users(:one) }
 
   test "new" do
     get new_password_path
@@ -41,12 +41,20 @@ class PasswordsControllerTest < ActionDispatch::IntegrationTest
 
   test "update" do
     assert_changes -> { @user.reload.password_digest } do
-      put password_path(@user.password_reset_token), params: { password: "new", password_confirmation: "new" }
+      put password_path(@user.password_reset_token), params: { password: "newpassword", password_confirmation: "newpassword" }
       assert_redirected_to new_session_path
     end
 
     follow_redirect!
     assert_notice "Password has been reset"
+  end
+
+  test "update signs the user out everywhere" do
+    sign_in_as(@user)
+
+    put password_path(@user.password_reset_token), params: { password: "newpassword", password_confirmation: "newpassword" }
+
+    assert_equal 0, @user.sessions.count
   end
 
   test "update with non matching passwords" do
@@ -61,7 +69,8 @@ class PasswordsControllerTest < ActionDispatch::IntegrationTest
   end
 
   private
+    # Flash messages are shown as toasts by the layout
     def assert_notice(text)
-      assert_select "div", /#{text}/
+      assert_select ".toast", /#{text}/
     end
 end

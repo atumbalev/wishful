@@ -36,38 +36,52 @@ class WishlistTest < ActiveSupport::TestCase
     end
   end
 
-  test "is invalid with a duplicate name" do
-    duplicate = Wishlist.new(name: @wishlist.name)
+  test "belongs to a user" do
+    @wishlist.user = nil
+
+    assert_not @wishlist.valid?
+  end
+
+  # name uniqueness is per user
+
+  test "is invalid with a name the same user already has" do
+    duplicate = @wishlist.user.wishlists.new(name: @wishlist.name)
 
     assert_not duplicate.valid?
     assert_includes duplicate.errors[:name], "has already been taken"
   end
 
   test "a name with extra whitespace still counts as a duplicate" do
-    duplicate = Wishlist.new(name: " #{@wishlist.name} ")
+    duplicate = @wishlist.user.wishlists.new(name: " #{@wishlist.name} ")
     assert_not duplicate.valid?
   end
 
   test "is invalid with the same name in a different case" do
-    duplicate = Wishlist.new(name: @wishlist.name.upcase)
+    duplicate = @wishlist.user.wishlists.new(name: @wishlist.name.upcase)
 
     assert_not duplicate.valid?
     assert_includes duplicate.errors[:name], "has already been taken"
   end
 
-  test "database rejects the same name in a different case" do
-    duplicate = Wishlist.new(name: @wishlist.name.upcase)
+  test "different users can have wishlists with the same name" do
+    # users(:two) already has a "Christmas" list in the fixtures
+    assert_equal wishlists(:christmas).name, wishlists(:other_christmas).name
+    assert wishlists(:other_christmas).valid?
+
+    assert users(:two).wishlists.new(name: @wishlist.name).valid?
+  end
+
+  test "database rejects the same name for the same user in a different case" do
+    duplicate = @wishlist.user.wishlists.new(name: @wishlist.name.upcase)
 
     assert_raises(ActiveRecord::RecordNotUnique) do
       duplicate.save!(validate: false)
     end
   end
 
-  test "cannot create a wishlist with duplicate name" do
-    duplicate = Wishlist.new(name: @wishlist.name)
-
-    assert_raises(ActiveRecord::RecordNotUnique) do
-      duplicate.save!(validate: false)
+  test "database allows the same name for a different user" do
+    assert_nothing_raised do
+      users(:two).wishlists.new(name: @wishlist.name).save!(validate: false)
     end
   end
 end

@@ -1,9 +1,18 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
 christmas:
+  user: one
   name: Christmas
   description: Gifts for Christmas
 
 birthday:
+  user: one
   name: Birthday
   description: Gifts for my birthday
+
+# Another user's list with the same name as one of user one's, for testing
+# that names are unique per user and that users can't see each other's lists
+other_christmas:
+  user: two
+  name: Christmas
+  description: Someone else's Christmas list

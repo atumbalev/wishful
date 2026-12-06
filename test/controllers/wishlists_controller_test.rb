@@ -3,6 +3,26 @@ require "test_helper"
 class WishlistsControllerTest < ActionDispatch::IntegrationTest
   setup do
     @wishlist = wishlists(:birthday)
+    sign_in_as users(:one)
+  end
+
+  # signed out
+
+  test "signed-out visitors are sent to sign in" do
+    sign_out
+
+    get wishlists_url
+
+    assert_redirected_to new_session_url
+  end
+
+  test "after signing in, visitors land on the page they asked for" do
+    sign_out
+    get wishlist_url(@wishlist)
+
+    post session_url, params: { email_address: users(:one).email_address, password: "password" }
+
+    assert_redirected_to wishlist_url(@wishlist)
   end
 
   # index
@@ -13,6 +33,13 @@ class WishlistsControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "h3", "Birthday"
     assert_select "h3", "Christmas"
+  end
+
+  test "index only shows the signed-in user's wishlists" do
+    get wishlists_url
+
+    assert_select ".card", 2
+    assert_no_match wishlists(:other_christmas).description, response.body
   end
 
   # show
@@ -29,6 +56,12 @@ class WishlistsControllerTest < ActionDispatch::IntegrationTest
 
     assert_select ".card h3", "LEGO Botanical set"
     assert_select ".card-meta", "Size Large · lego.com"
+  end
+
+  test "show returns 404 for another user's wishlist" do
+    get wishlist_url(wishlists(:other_christmas))
+
+    assert_response :not_found
   end
 
   test "show returns 404 for an unknown id" do
@@ -51,7 +84,23 @@ class WishlistsControllerTest < ActionDispatch::IntegrationTest
       post wishlists_url, params: { wishlist: { name: "Anniversary", description: "Ideas" } }
     end
 
-    assert_redirected_to wishlist_url(Wishlist.last)
+    wishlist = Wishlist.find_by!(name: "Anniversary")
+    assert_equal users(:one), wishlist.user
+    assert_redirected_to wishlist_url(wishlist)
+  end
+
+  test "create ignores a user_id in the params" do
+    post wishlists_url, params: { wishlist: { name: "Sneaky", user_id: users(:two).id } }
+
+    assert_equal users(:one), Wishlist.find_by!(name: "Sneaky").user
+  end
+
+  test "create allows a name another user already has" do
+    sign_in_as users(:two)
+
+    assert_difference("Wishlist.count", 1) do
+      post wishlists_url, params: { wishlist: { name: "Birthday" } }
+    end
   end
 
   test "create with a blank name re-renders the form" do
@@ -96,6 +145,30 @@ class WishlistsControllerTest < ActionDispatch::IntegrationTest
     assert_equal "Birthday", @wishlist.reload.name
   end
 
+  test "edit returns 404 for another user's wishlist" do
+    get edit_wishlist_url(wishlists(:other_christmas))
+
+    assert_response :not_found
+  end
+
+  test "the other user only sees their own wishlists too" do
+    sign_in_as users(:two)
+
+    get wishlists_url
+
+    assert_select ".card", 1
+    assert_select "h3", { text: "Birthday", count: 0 }
+  end
+
+  test "update can't change another user's wishlist" do
+    other = wishlists(:other_christmas)
+
+    patch wishlist_url(other), params: { wishlist: { name: "Hacked" } }
+
+    assert_response :not_found
+    assert_equal "Christmas", other.reload.name
+  end
+
   # destroy
 
   test "destroy deletes the wishlist and redirects to the index" do
@@ -105,5 +178,13 @@ class WishlistsControllerTest < ActionDispatch::IntegrationTest
 
     assert_redirected_to wishlists_url
     assert_response :see_other
+  end
+
+  test "destroy can't delete another user's wishlist" do
+    assert_no_difference("Wishlist.count") do
+      delete wishlist_url(wishlists(:other_christmas))
+    end
+
+    assert_response :not_found
   end
 end

@@ -4,6 +4,66 @@ class ItemsControllerTest < ActionDispatch::IntegrationTest
   setup do
     @wishlist = wishlists(:christmas)
     @item = items(:lego)
+    sign_in_as users(:one)
+  end
+
+  # signed out and other users
+
+  test "signed-out visitors are sent to sign in" do
+    sign_out
+
+    get wishlist_item_url(@wishlist, @item)
+
+    assert_redirected_to new_session_url
+  end
+
+  test "show returns 404 for another user's item" do
+    other = wishlists(:other_christmas)
+
+    get wishlist_item_url(other, items(:secret))
+
+    assert_response :not_found
+  end
+
+  test "the new item form returns 404 for another user's wishlist" do
+    get new_wishlist_item_url(wishlists(:other_christmas))
+
+    assert_response :not_found
+  end
+
+  test "edit returns 404 for another user's item" do
+    get edit_wishlist_item_url(wishlists(:other_christmas), items(:secret))
+
+    assert_response :not_found
+  end
+
+  test "another user's item can't be reached through your own wishlist either" do
+    get wishlist_item_url(@wishlist, items(:secret))
+
+    assert_response :not_found
+  end
+
+  test "create can't add an item to another user's wishlist" do
+    assert_no_difference("Item.count") do
+      post wishlist_items_url(wishlists(:other_christmas)), params: { item: { name: "Sneaky" } }
+    end
+
+    assert_response :not_found
+  end
+
+  test "update can't change another user's item" do
+    patch wishlist_item_url(wishlists(:other_christmas), items(:secret)), params: { item: { name: "Hacked" } }
+
+    assert_response :not_found
+    assert_equal "Secret gift", items(:secret).reload.name
+  end
+
+  test "destroy can't delete another user's item" do
+    assert_no_difference("Item.count") do
+      delete wishlist_item_url(wishlists(:other_christmas), items(:secret))
+    end
+
+    assert_response :not_found
   end
 
   # show
