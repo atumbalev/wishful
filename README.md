@@ -28,7 +28,7 @@ I'm building this to learn Rails 8 and Hotwire, one feature at a time.
 |---|---|
 | **Backend** | Ruby 4.0, Rails 8.1 |
 | **Database** | PostgreSQL, also backing Solid Queue, Solid Cache and Solid Cable |
-| **Frontend** | Hotwire (Turbo + Stimulus), Pico CSS, import maps; no Node build step |
+| **Frontend** | Hotwire (Turbo + Stimulus), Tailwind CSS, import maps; no Node build step |
 | **Hosting** | Docker on Render, with Postgres on Neon |
 | **CI** | GitHub Actions: tests, RuboCop, Brakeman, dependency audits |
 

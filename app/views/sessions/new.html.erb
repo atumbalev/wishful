@@ -1,15 +1,16 @@
 <%# Flash messages ("Try another email address or password.") come from the layout's toasts %>
-<section class="narrow">
-  <h1>Sign in</h1>
+<section class="mx-auto max-w-2xl">
+  <h1 class="mb-5">Sign in</h1>
 
-  <article>
+  <article class="panel">
     <%# field-validation: live email format check. The password is only `required`:
         sign-up rules like minlength don't belong here, or a rule change would lock out
         users whose existing passwords don't meet the new rule. %>
-    <%= form_with url: session_path, data: { controller: "field-validation" } do |form| %>
-      <label>
+    <%= form_with url: session_path, class: "space-y-5", data: { controller: "field-validation" } do |form| %>
+      <label class="label">
         Email
         <%= form.email_field :email_address,
+                             class: "input",
                              value: params[:email_address],
                              required: true,
                              autofocus: true,
@@ -18,24 +19,25 @@
                              pattern: "[^@\\s]+@[^@\\s]+\\.[^@\\s]+",
                              title: "Enter an email like name@example.com",
                              data: { action: "change->field-validation#validate input->field-validation#validate" } %>
-        <small data-field-validation-message hidden></small>
+        <small class="error" data-field-validation-message hidden></small>
       </label>
 
-      <label>
+      <label class="label">
         Password
         <%= form.password_field :password,
+                                class: "input",
                                 required: true,
                                 maxlength: 72,
                                 autocomplete: "current-password" %>
       </label>
 
-      <div class="actions form-actions">
-        <%= form.submit "Sign in" %>
+      <div class="flex justify-end gap-2">
+        <%= form.submit "Sign in", class: "btn btn-primary" %>
       </div>
     <% end %>
   </article>
 
   <%# Hidden for the MVP: password reset needs email delivery, which isn't set up yet %>
   <%#= link_to "Forgot password?", new_password_path %>
-  <p class="muted auth-switch">Don't have an account? <%= link_to "Sign up", new_registration_path %></p>
+  <p class="mt-4 text-center text-muted">Don't have an account? <%= link_to "Sign up", new_registration_path, class: "link" %></p>
 </section>

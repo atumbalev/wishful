@@ -32,7 +32,7 @@ export default class extends Controller {
     message.textContent = text
     message.hidden = text === ""
 
-    // Pico colours `[aria-invalid=true] + small` red, same as server errors
+    // .input turns its border red on aria-invalid, same as server errors
     if (text) {
       field.setAttribute("aria-invalid", "true")
     } else {

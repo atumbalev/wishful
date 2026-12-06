@@ -1,17 +1,17 @@
-<section class="narrow">
+<section class="mx-auto max-w-2xl">
   <%= render "shared/breadcrumb",
              crumbs: [ [ "Wishlists", wishlists_path ], [ @wishlist.name, @wishlist ] ] %>
 
-  <article>
-    <div class="item-title">
+  <article class="panel mt-3">
+    <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
       <h1><%= @item.name %></h1>
       <% unless @item.price.nil? %>
-        <span class="price-tag"><%= format_price(@item.price) %></span>
+        <span class="price-tag px-3.5 py-1 text-base"><%= format_price(@item.price) %></span>
       <% end %>
     </div>
 
     <% if @item.size.present? %>
-      <p class="item-size"><span class="muted">Size</span> <strong><%= @item.size %></strong></p>
+      <p class="item-size mb-5"><span class="text-muted">Size</span> <strong><%= @item.size %></strong></p>
     <% end %>
 
     <% if (host = item_host(@item)) %>
@@ -19,20 +19,19 @@
                   shop_url(@item),
                   target: "_blank",
                   rel: "noopener",
-                  role: "button",
-                  class: "outline shop-link" %>
+                  class: "btn btn-outline shop-link mb-5" %>
     <% end %>
 
     <% if @item.note.present? %>
-      <div class="item-note"><%= simple_format(@item.note) %></div>
+      <div class="item-note space-y-3 border-l-4 border-line pl-4 text-muted"><%= simple_format(@item.note) %></div>
     <% end %>
 
-    <footer class="actions">
-      <%= link_to "Edit", edit_wishlist_item_path(@wishlist, @item), role: "button", class: "outline" %>
+    <footer class="mt-6 flex gap-2 border-t border-line pt-5">
+      <%= link_to "Edit", edit_wishlist_item_path(@wishlist, @item), class: "btn btn-outline" %>
       <%= button_to "Delete",
                     [ @wishlist, @item ],
                     method: :delete,
-                    class: "danger",
+                    class: "btn btn-danger",
                     form: { data: { turbo_confirm: "Delete this item?" } } %>
     </footer>
   </article>

@@ -1,8 +1,8 @@
-<%# Links to the parent pages, e.g. Wishlists / Birthday. Pico styles nav[aria-label=breadcrumb]. %>
-<nav aria-label="breadcrumb">
-  <ul>
+<%# Links to the parent pages, e.g. Wishlists / Birthday %>
+<nav aria-label="breadcrumb" class="mb-1 text-sm">
+  <ul class="flex flex-wrap gap-x-2">
     <% crumbs.each do |label, path| %>
-      <li><%= link_to label, path %></li>
+      <li class="not-first:before:mr-2 not-first:before:text-muted not-first:before:content-['/']"><%= link_to label, path, class: "link" %></li>
     <% end %>
   </ul>
 </nav>
