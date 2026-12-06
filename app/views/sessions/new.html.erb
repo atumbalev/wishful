@@ -3,7 +3,10 @@
   <h1>Sign in</h1>
 
   <article>
-    <%= form_with url: session_path do |form| %>
+    <%# field-validation: live email format check. The password is only `required`:
+        sign-up rules like minlength don't belong here, or a rule change would lock out
+        users whose existing passwords don't meet the new rule. %>
+    <%= form_with url: session_path, data: { controller: "field-validation" } do |form| %>
       <label>
         Email
         <%= form.email_field :email_address,
@@ -11,7 +14,11 @@
                              required: true,
                              autofocus: true,
                              autocomplete: "username",
-                             placeholder: "you@example.com" %>
+                             placeholder: "you@example.com",
+                             pattern: "[^@\\s]+@[^@\\s]+\\.[^@\\s]+",
+                             title: "Enter an email like name@example.com",
+                             data: { action: "change->field-validation#validate input->field-validation#validate" } %>
+        <small data-field-validation-message hidden></small>
       </label>
 
       <label>
@@ -30,4 +37,5 @@
 
   <%# Hidden for the MVP: password reset needs email delivery, which isn't set up yet %>
   <%#= link_to "Forgot password?", new_password_path %>
+  <p class="muted auth-switch">Don't have an account? <%= link_to "Sign up", new_registration_path %></p>
 </section>

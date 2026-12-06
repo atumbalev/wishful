@@ -104,6 +104,15 @@ body > header {
   }
 }
 
+:where(input, select, textarea):user-invalid {
+  --pico-border-color: var(--pico-form-element-invalid-border-color);
+}
+
+:where(input, select, textarea):user-invalid:is(:active, :focus) {
+  --pico-border-color: var(--pico-form-element-invalid-active-border-color);
+  --pico-box-shadow: 0 0 0 var(--pico-outline-width) var(--pico-form-element-invalid-focus-color);
+}
+
 /* A centered --wide column. Done with padding instead of max-width so it shares
    --page-inline with the header bar (Pico's own caps are 510–1450px by breakpoint). */
 body > main {
@@ -305,4 +314,10 @@ article {
   p {
     margin: 0;
   }
+}
+
+/* "Already have an account? Sign in" under the auth forms */
+.auth-switch {
+  margin-top: 1rem;
+  text-align: center;
 }
