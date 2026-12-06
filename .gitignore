@@ -36,3 +36,4 @@
 
 # Editor / language server config
 /.solargraph.yml
+.neon
