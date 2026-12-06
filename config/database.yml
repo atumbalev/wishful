@@ -15,6 +15,8 @@
 default: &default
   adapter: postgresql
   encoding: unicode
+  # macOS: libpq's GSS encryption crashes forked processes (parallel tests); we don't use Kerberos
+  gssencmode: disable
   host: <%= ENV.fetch("DB_HOST", "localhost") %>
   username: <%= ENV.fetch("DB_USER", "postgres") %>
   password: <%= ENV.fetch("DB_PASSWORD", "postgres") %>
