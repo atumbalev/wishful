@@ -67,3 +67,7 @@ bin/ci           # also run linting and security checks
 - [ ] Item categories and saved clothing and shoe sizes
 - [ ] Live updates with Turbo
 - [ ] JSON API and a React client
+
+## License
+
+[MIT](LICENSE)
