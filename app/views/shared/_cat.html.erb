@@ -1,0 +1,14 @@
+<%# The logo cat (from app/assets/images/onlycat_*.svg), inline so it takes the text color.
+    svg:   svg attributes, like class
+    small: for icon sizes: thicker lines, bigger eyes %>
+<% small = local_assigns.fetch(:small, false) %>
+<%= tag.svg viewBox: "380 340 1304 890", fill: "none", stroke: "currentColor",
+            "stroke-width": small ? 72 : 36, "stroke-linecap": "round", "stroke-linejoin": "round",
+            aria: { hidden: true }, **svg do %>
+  <path d="M3199.024 2317.451C3355.789 2509.42 3781.286 2547.783 3808.23 2277.38C3845.473 1903.615 3470.478 1637.608 3450.879 1664.161C3438.808 1680.516 3447.468 1735.666 3448.065 1743.51M3199.024 2317.451C3196.622 2314.51 3194.283 2311.532 3192.01 2308.519C3104.014 2191.898 3245.341 2093.785 3253.163 2198.594C3256.304 2240.691 3235.435 2281.205 3199.024 2317.451Z" transform="translate(-2165.5 -1265.4)"/>
+  <path d="M3199.024 2317.451C3355.789 2509.42 3781.286 2547.783 3808.23 2277.38C3845.473 1903.615 3470.478 1637.608 3450.879 1664.161C3438.808 1680.516 3447.468 1735.666 3448.065 1743.51" transform="matrix(-1 0 0 1 4229.5 -1265.4)"/>
+  <g fill="currentColor" stroke="none">
+    <circle cx="757" cy="752" r="<%= small ? 64 : 34 %>"/>
+    <circle cx="1298" cy="752" r="<%= small ? 64 : 34 %>"/>
+  </g>
+<% end %>

@@ -38,6 +38,7 @@
   </div>
 <% else %>
   <div class="rounded-xl border-2 border-dashed border-line-strong px-4 py-12 text-center text-muted">
+    <%= render "shared/cat", svg: { class: "mx-auto mb-4 w-28 text-ink" } %>
     <p>No items yet. Add the first one with <strong>Add item</strong>.</p>
   </div>
 <% end %>
