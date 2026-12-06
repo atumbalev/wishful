@@ -33,6 +33,13 @@
     <header>
       <div class="bar">
         <%= link_to "Wishlist", root_path, class: "brand" %>
+
+        <% if authenticated? %>
+          <div class="account">
+            <span class="muted account-email"><%= Current.user.email_address %></span>
+            <%= button_to "Sign out", session_path, method: :delete, class: "outline" %>
+          </div>
+        <% end %>
       </div>
 
       <% flash.each do |type, message| %>

@@ -1,0 +1,33 @@
+<%# Flash messages ("Try another email address or password.") come from the layout's toasts %>
+<section class="narrow">
+  <h1>Sign in</h1>
+
+  <article>
+    <%= form_with url: session_path do |form| %>
+      <label>
+        Email
+        <%= form.email_field :email_address,
+                             value: params[:email_address],
+                             required: true,
+                             autofocus: true,
+                             autocomplete: "username",
+                             placeholder: "you@example.com" %>
+      </label>
+
+      <label>
+        Password
+        <%= form.password_field :password,
+                                required: true,
+                                maxlength: 72,
+                                autocomplete: "current-password" %>
+      </label>
+
+      <div class="actions form-actions">
+        <%= form.submit "Sign in" %>
+      </div>
+    <% end %>
+  </article>
+
+  <%# Hidden for the MVP: password reset needs email delivery, which isn't set up yet %>
+  <%#= link_to "Forgot password?", new_password_path %>
+</section>
