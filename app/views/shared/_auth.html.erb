@@ -1,0 +1,8 @@
+<%# Signed-out pages: the form, with the cat next to it (above it on phones) %>
+<div class="mx-auto grid max-w-5xl items-center gap-6 lg:grid-cols-2 lg:gap-16">
+  <div class="mx-auto w-40 sm:w-56 lg:order-last lg:w-full">
+    <%= render "shared/cat_star" %>
+  </div>
+
+  <section><%= yield %></section>
+</div>

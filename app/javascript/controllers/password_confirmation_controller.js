@@ -28,7 +28,7 @@ export default class extends Controller {
     this.messageTarget.textContent = text
     this.messageTarget.hidden = text === ""
 
-    // Pico colours `[aria-invalid=true] + small` red, same as server errors
+    // .input turns its border red on aria-invalid, same as server errors
     if (text) {
       this.confirmationTarget.setAttribute("aria-invalid", "true")
     } else {

@@ -1,43 +1,44 @@
 <%# No breadcrumb here: its only crumb would be "Wishlists", the same page the brand links to %>
-<div class="page-head">
-  <hgroup>
+<div class="mb-8 flex flex-wrap items-start justify-between gap-4">
+  <hgroup class="flex-1 basis-80">
     <h1><%= @wishlist.name %></h1>
     <% if @wishlist.description.present? %>
-      <p><%= @wishlist.description %></p>
+      <p class="mt-1"><%= @wishlist.description %></p>
     <% end %>
     <% if @wishlist.items.any? %>
-      <p class="muted head-meta"><%= wishlist_summary(@wishlist) %></p>
+      <p class="mt-1.5 text-sm text-muted"><%= wishlist_summary(@wishlist) %></p>
     <% end %>
   </hgroup>
 
-  <div class="actions">
-    <%= link_to "Edit", edit_wishlist_path(@wishlist), role: "button", class: "outline" %>
-    <%= link_to "Add item", new_wishlist_item_path(@wishlist), role: "button" %>
+  <div class="flex gap-2">
+    <%= link_to "Edit", edit_wishlist_path(@wishlist), class: "btn btn-outline" %>
+    <%= link_to "Add item", new_wishlist_item_path(@wishlist), class: "btn btn-primary" %>
   </div>
 </div>
 
 <% if @wishlist.items.any? %>
-  <div class="cards">
+  <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
     <% @wishlist.items.each do |item| %>
       <%= link_to [ @wishlist, item ], class: "card" do %>
-        <div class="card-head">
-          <h3><%= item.name %></h3>
+        <div class="flex items-start justify-between gap-3">
+          <h3 class="text-lg"><%= item.name %></h3>
           <% unless item.price.nil? %>
             <span class="price-tag"><%= format_price(item.price) %></span>
           <% end %>
         </div>
         <% if item.note.present? %>
-          <p class="muted clamp"><%= item.note %></p>
+          <p class="line-clamp-2 text-muted"><%= item.note %></p>
         <% end %>
         <% meta = [ ("Size #{item.size}" if item.size.present?), item_host(item) ].compact %>
         <% if meta.any? %>
-          <small class="muted card-meta"><%= meta.join(" · ") %></small>
+          <small class="card-meta mt-auto pt-1.5 text-sm text-muted"><%= meta.join(" · ") %></small>
         <% end %>
       <% end %>
     <% end %>
   </div>
 <% else %>
-  <div class="empty">
+  <div class="rounded-xl border-2 border-dashed border-line-strong px-4 py-12 text-center text-muted">
+    <%= render "shared/cat", svg: { class: "mx-auto mb-4 w-28 text-ink" } %>
     <p>No items yet. Add the first one with <strong>Add item</strong>.</p>
   </div>
 <% end %>

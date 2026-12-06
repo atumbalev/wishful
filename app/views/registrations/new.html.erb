@@ -1,17 +1,19 @@
-<section class="narrow">
-  <h1>Sign up</h1>
+<%= render layout: "shared/auth" do %>
+  <h1 class="mb-5 lg:text-4xl">Sign up</h1>
 
-  <article>
+  <article class="panel">
     <%# field-validation: live browser messages (email format, min length).
         password-confirmation: the "passwords match" check the browser can't do on its own.
         The <small>s are always rendered (hidden when empty) so server errors and live
         messages share one spot. %>
     <%= form_with model: @user,
                   url: registration_path,
+                  class: "space-y-5",
                   data: { controller: "field-validation password-confirmation" } do |form| %>
-      <label>
+      <label class="label">
         Email
         <%= form.email_field :email_address,
+                             class: "input",
                              required: true,
                              autofocus: true,
                              autocomplete: "username",
@@ -20,13 +22,14 @@
                              title: "Enter an email like name@example.com",
                              data: { action: "change->field-validation#validate input->field-validation#validate" },
                              aria: { invalid: (true if @user.errors.include?(:email_address)) } %>
-        <small data-field-validation-message
+        <small class="error" data-field-validation-message
                <%= "hidden" unless @user.errors.include?(:email_address) %>><%= @user.errors.full_messages_for(:email_address).to_sentence %></small>
       </label>
 
-      <label>
-        Password <span class="muted">(at least 8 characters)</span>
+      <label class="label">
+        Password <span class="font-normal text-muted">(at least 8 characters)</span>
         <%= form.password_field :password,
+                                class: "input",
                                 required: true,
                                 minlength: 8,
                                 maxlength: 72,
@@ -37,13 +40,14 @@
                                           "change->password-confirmation#check input->password-confirmation#check"
                                 },
                                 aria: { invalid: (true if @user.errors.include?(:password)) } %>
-        <small data-field-validation-message
+        <small class="error" data-field-validation-message
                <%= "hidden" unless @user.errors.include?(:password) %>><%= @user.errors.full_messages_for(:password).to_sentence %></small>
       </label>
 
-      <label>
+      <label class="label">
         Confirm password
         <%= form.password_field :password_confirmation,
+                                class: "input",
                                 required: true,
                                 autocomplete: "new-password",
                                 data: {
@@ -51,15 +55,15 @@
                                   action: "change->password-confirmation#check input->password-confirmation#check"
                                 },
                                 aria: { invalid: (true if @user.errors.include?(:password_confirmation)) } %>
-        <small data-password-confirmation-target="message"
+        <small class="error" data-password-confirmation-target="message"
                <%= "hidden" unless @user.errors.include?(:password_confirmation) %>><%= @user.errors.full_messages_for(:password_confirmation).to_sentence %></small>
       </label>
 
-      <div class="actions form-actions">
-        <%= form.submit "Sign up" %>
+      <div class="flex justify-end gap-2">
+        <%= form.submit "Sign up", class: "btn btn-primary" %>
       </div>
     <% end %>
   </article>
 
-  <p class="muted auth-switch">Already have an account? <%= link_to "Sign in", new_session_path %></p>
-</section>
+  <p class="mt-4 text-center text-muted">Already have an account? <%= link_to "Sign in", new_session_path, class: "link" %></p>
+<% end %>

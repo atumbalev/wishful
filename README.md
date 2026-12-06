@@ -1,11 +1,11 @@
-# Wishlist
+# Wishful
 
-[![CI](https://github.com/atumbalev/wishlist/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/atumbalev/wishlist/actions/workflows/ci.yml)
+[![CI](https://github.com/atumbalev/wishful/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/atumbalev/wishful/actions/workflows/ci.yml)
 
 Keep track of the gifts you'd love to get. Next up: sharing lists with friends,
 who can secretly reserve what they're buying.
 
-**[Try it live →](https://wishlist-hy9z.onrender.com)** (runs on a free tier, so
+**[Try it live →](https://wishful-rzim.onrender.com)** (runs on a free tier, so
 the first load can take up to a minute)
 
 <picture>
@@ -28,7 +28,7 @@ I'm building this to learn Rails 8 and Hotwire, one feature at a time.
 |---|---|
 | **Backend** | Ruby 4.0, Rails 8.1 |
 | **Database** | PostgreSQL, also backing Solid Queue, Solid Cache and Solid Cable |
-| **Frontend** | Hotwire (Turbo + Stimulus), Pico CSS, import maps; no Node build step |
+| **Frontend** | Hotwire (Turbo + Stimulus), Tailwind CSS, import maps; no Node build step |
 | **Hosting** | Docker on Render, with Postgres on Neon |
 | **CI** | GitHub Actions: tests, RuboCop, Brakeman, dependency audits |
 
@@ -37,8 +37,8 @@ I'm building this to learn Rails 8 and Hotwire, one feature at a time.
 You need Docker and the Ruby version in [`.ruby-version`](.ruby-version).
 
 ```sh
-git clone https://github.com/atumbalev/wishlist.git
-cd wishlist
+git clone https://github.com/atumbalev/wishful.git
+cd wishful
 docker compose up -d   # start PostgreSQL
 bin/setup              # install gems, prepare the database, start the server
 ```

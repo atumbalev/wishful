@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title><%= content_for(:title) || "Wishlist" %></title>
+    <title><%= content_for(:title) || "Wishful" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="application-name" content="Wishlist">
+    <meta name="application-name" content="Wishful">
     <meta name="mobile-web-app-capable" content="yes">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
@@ -14,40 +14,57 @@
     <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
     <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
 
-    <link rel="icon" href="/icon.png" type="image/png">
-    <link rel="icon" href="/icon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/icon.png">
+    <%# ?v= makes browsers drop the old cached icon; bump it when the icon changes %>
+    <link rel="icon" href="/icon.png?v=2" type="image/png">
+    <link rel="icon" href="/icon.svg?v=2" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png?v=2">
 
-    <%# Pico.css classless: styles plain semantic HTML. Loaded first so app styles can override it. %>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
       rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/@picocss/pico@2.1.1/css/pico.classless.min.css"
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Poppins:wght@400;500;600&family=Yeseva+One&display=swap"
     >
 
-    <%# Includes all stylesheet files in app/assets/stylesheets %>
+    <%# Waldorf Astoria, the logo font. From a CDN because its license may not allow
+        publishing the file in our public repo. %>
+    <link rel="stylesheet" href="https://fonts.cdnfonts.com/css/waldorf-astoria">
+
+    <%# Tailwind, built from app/assets/tailwind/application.css %>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
 
-  <body>
-    <header>
-      <div class="bar">
-        <%= link_to "Wishlist", root_path, class: "brand" %>
+  <body class="min-h-dvh bg-page font-sans text-ink antialiased">
+    <%# relative to this sticky header, the toast stays in view while you scroll %>
+    <header class="sticky top-0 z-10 bg-header text-header-ink">
+      <div class="mx-auto flex max-w-7xl items-center px-4 py-3 sm:px-8">
+        <%= link_to root_path, class: "flex items-center gap-2.5 font-display text-2xl focus-visible:outline-header-ink" do %>
+          <%= render "shared/cat", small: true, svg: { class: "h-7 w-auto" } %>
+          <%# lowercase, so the font joins "wi" like in the logo %>
+          wishful
+        <% end %>
 
         <% if authenticated? %>
-          <div class="account">
-            <span class="muted account-email"><%= Current.user.email_address %></span>
-            <%= button_to "Sign out", session_path, method: :delete, class: "outline" %>
+          <div class="ml-auto flex items-center gap-3 text-sm">
+            <span class="hidden sm:inline"><%= Current.user.email_address %></span>
+            <%= button_to "Sign out", session_path, method: :delete,
+                          class: "btn btn-outline px-3 py-1.5 text-header-ink hover:bg-header-ink/10 focus-visible:outline-header-ink" %>
           </div>
         <% end %>
       </div>
 
       <% flash.each do |type, message| %>
-        <output class="toast toast-<%= type %>"><%= message %></output>
+        <%# Phones: just below the bar. Wider screens: centered in it. %>
+        <%= tag.output message,
+                       class: [ "toast absolute top-full left-1/2 mt-2 max-w-[calc(100%-2rem)] -translate-x-1/2 animate-toast",
+                                "truncate rounded-lg px-5 py-2 shadow-lg",
+                                "sm:top-1/2 sm:mt-0 sm:-translate-y-1/2",
+                                type == "alert" ? "bg-danger text-btn-ink" : "bg-toast text-toast-ink" ] %>
       <% end %>
     </header>
 
-    <main>
+    <main class="mx-auto max-w-7xl px-4 pt-8 pb-16 sm:px-8">
       <%= yield %>
     </main>
   </body>

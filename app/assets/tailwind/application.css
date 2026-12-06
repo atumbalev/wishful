@@ -1,0 +1,180 @@
+@import "tailwindcss";
+
+/* ---- 1. Colors --------------------------------------------------------- */
+
+/* The actual values. Dark mode only swaps these, so views don't need `dark:`. */
+:root {
+  color-scheme: light dark;
+
+  --blue: #a0beda;
+  --brown: #34211b;
+  --cream: #e5dcb4;
+
+  --page: #fbf6ee;
+  --surface: #fff;
+  --header: var(--blue);
+  --header-ink: var(--brown);
+  --line: #e8dfd0;
+  --line-strong: #cfc2ae;
+  --field: #988575;
+
+  /* Lighter than --brown, which looks black in small text */
+  --ink: #5f3b2c;
+  --heading: var(--ink);
+  --muted: #80675b;
+  --link: #3a6491;
+  --danger: #a63a2b;
+
+  --btn: var(--brown);
+  --btn-hover: #4d342b;
+  --btn-ink: var(--cream);
+
+  --tag: var(--cream);
+
+  /* Illustrations: the star, the lines on it, and the doodles around it */
+  --art: var(--brown);
+  --art-ink: var(--blue);
+  --doodle: var(--blue);
+
+  --toast: var(--brown);
+  --toast-ink: var(--cream);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #3f2c25;
+    --surface: #523d34;
+    --header: var(--brown);
+    --header-ink: var(--blue);
+    --line: #695247;
+    --line-strong: #8a7165;
+    --field: #ab9284;
+
+    --ink: #fbf6ee;
+    --heading: var(--blue);
+    --muted: #d6c8bb;
+    --link: var(--blue);
+    --danger: #f5b3a4;
+
+    --btn: var(--blue);
+    --btn-hover: #bdd3e8;
+    --btn-ink: var(--brown);
+
+    --art: var(--blue);
+    --art-ink: var(--brown);
+    --doodle: var(--cream);
+
+    --toast: var(--cream);
+    --toast-ink: var(--brown);
+  }
+}
+
+/* ---- 2. Theme ---------------------------------------------------------- */
+
+/* Each --color-NAME here creates classes: --color-link gives text-link, bg-link,
+   border-link… Each --font-NAME gives font-NAME. */
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-header: var(--header);
+  --color-header-ink: var(--header-ink);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-field: var(--field);
+  --color-ink: var(--ink);
+  --color-heading: var(--heading);
+  --color-muted: var(--muted);
+  --color-link: var(--link);
+  --color-danger: var(--danger);
+  --color-btn: var(--btn);
+  --color-btn-hover: var(--btn-hover);
+  --color-btn-ink: var(--btn-ink);
+  --color-toast: var(--toast);
+  --color-toast-ink: var(--toast-ink);
+  --color-tag: var(--tag);
+  --color-art: var(--art);
+  --color-art-ink: var(--art-ink);
+  --color-doodle: var(--doodle);
+  --color-tag-ink: var(--brown);
+
+  /* Poppins has no Cyrillic letters; the browser takes those from Montserrat */
+  --font-sans: "Poppins", "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  /* Titles: the logo font. It has no Cyrillic either, so that comes from Yeseva One */
+  --font-display: "Waldorf Astoria", "Yeseva One", ui-serif, Georgia, serif;
+
+  --animate-toast: toast 4s ease forwards;
+}
+
+@keyframes toast {
+  0%   { opacity: 0; transform: translateY(-1rem); }
+  10%  { opacity: 1; transform: translateY(0); }
+  85%  { opacity: 1; }
+  100% { opacity: 0; visibility: hidden; }
+}
+
+/* ---- 3. Base: plain HTML elements -------------------------------------- */
+
+@layer base {
+  h1, h2, h3 {
+    @apply font-display text-heading;
+  }
+
+  h1 {
+    @apply text-3xl;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-link;
+  }
+}
+
+/* ---- 4. Components: class lists we'd otherwise repeat everywhere -------- */
+
+@layer components {
+  .btn {
+    @apply inline-flex cursor-pointer items-center justify-center rounded-lg border border-transparent px-4 py-2 font-medium transition-colors;
+  }
+
+  .btn-primary {
+    @apply bg-btn text-btn-ink hover:bg-btn-hover;
+  }
+
+  .btn-outline {
+    @apply border-current text-ink hover:bg-ink/10;
+  }
+
+  .btn-danger {
+    @apply border-current text-danger hover:bg-danger/10;
+  }
+
+  .link {
+    @apply text-link underline decoration-link/50 underline-offset-2 hover:decoration-link;
+  }
+
+  /* White box around forms and item details */
+  .panel {
+    @apply rounded-xl border border-line bg-surface p-4 sm:p-6;
+  }
+
+  /* A whole card is one link */
+  .card {
+    @apply flex flex-col gap-1.5 rounded-xl border border-line bg-surface p-5 transition-colors hover:border-link;
+  }
+
+  .price-tag {
+    @apply shrink-0 rounded-full bg-tag px-2.5 py-0.5 text-sm font-semibold whitespace-nowrap text-tag-ink tabular-nums;
+  }
+
+  /* <label class="label">Name <input class="input"> <small class="error"></label> */
+  .label {
+    @apply block font-medium;
+  }
+
+  .input {
+    @apply mt-1.5 block w-full rounded-lg border border-field bg-surface px-3.5 py-2 font-normal placeholder:text-muted/80 user-invalid:border-danger aria-invalid:border-danger;
+  }
+
+  .error {
+    @apply mt-1.5 block text-sm font-normal text-danger;
+  }
+}

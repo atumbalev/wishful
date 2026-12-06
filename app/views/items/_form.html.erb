@@ -1,46 +1,48 @@
-<%= form_with model: [ wishlist, item ] do |form| %>
-  <label>
+<%= form_with model: [ wishlist, item ], class: "space-y-5" do |form| %>
+  <label class="label">
     Name
     <%= form.text_field :name,
+                        class: "input",
                         autofocus: true,
                         placeholder: "e.g. Lego",
                         aria: { invalid: (true if item.errors.include?(:name)) } %>
     <% if item.errors.include?(:name) %>
-      <small><%= item.errors.full_messages_for(:name).to_sentence %></small>
+      <small class="error"><%= item.errors.full_messages_for(:name).to_sentence %></small>
     <% end %>
   </label>
 
-  <label>
-    Link <span class="muted">(optional)</span>
-    <%= form.url_field :url, placeholder: "https://www.lego.com/…" %>
+  <label class="label">
+    Link <span class="font-normal text-muted">(optional)</span>
+    <%= form.url_field :url, class: "input", placeholder: "https://www.lego.com/…" %>
   </label>
 
-  <div class="field-row">
-    <label>
-      Price <span class="muted">(optional)</span>
+  <div class="grid gap-5 sm:grid-cols-2">
+    <label class="label">
+      Price <span class="font-normal text-muted">(optional)</span>
       <%= form.number_field :price,
+                            class: "input",
                             min: 0,
                             step: 0.01,
                             placeholder: "49.99",
                             aria: { invalid: (true if item.errors.include?(:price)) } %>
       <% if item.errors.include?(:price) %>
-        <small><%= item.errors.full_messages_for(:price).to_sentence %></small>
+        <small class="error"><%= item.errors.full_messages_for(:price).to_sentence %></small>
       <% end %>
     </label>
 
-    <label>
-      Size <span class="muted">(optional)</span>
-      <%= form.text_field :size, placeholder: "M, 42, 10.5 US…" %>
+    <label class="label">
+      Size <span class="font-normal text-muted">(optional)</span>
+      <%= form.text_field :size, class: "input", placeholder: "M, 42, 10.5 US…" %>
     </label>
   </div>
 
-  <label>
-    Note <span class="muted">(optional)</span>
-    <%= form.text_area :note, rows: 3, placeholder: "Color, which one exactly…" %>
+  <label class="label">
+    Note <span class="font-normal text-muted">(optional)</span>
+    <%= form.text_area :note, class: "input", rows: 3, placeholder: "Color, which one exactly…" %>
   </label>
 
-  <div class="actions form-actions">
-    <%= link_to "Cancel", cancel_path, role: "button", class: "outline" %>
-    <%= form.submit %>
+  <div class="flex justify-end gap-2">
+    <%= link_to "Cancel", cancel_path, class: "btn btn-outline" %>
+    <%= form.submit class: "btn btn-primary" %>
   </div>
 <% end %>

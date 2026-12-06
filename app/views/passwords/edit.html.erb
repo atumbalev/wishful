@@ -1,9 +1,46 @@
-<h1>Update your password</h1>
+<%= render layout: "shared/auth" do %>
+  <h1 class="mb-5 lg:text-4xl">Update your password</h1>
 
-<%= tag.div(flash[:alert], style: "color:red") if flash[:alert] %>
+  <article class="panel">
+    <%# Same live checks as the sign-up form %>
+    <%= form_with url: password_path(params[:token]),
+                  method: :put,
+                  class: "space-y-5",
+                  data: { controller: "field-validation password-confirmation" } do |form| %>
+      <label class="label">
+        New password <span class="font-normal text-muted">(at least 8 characters)</span>
+        <%= form.password_field :password,
+                                class: "input",
+                                required: true,
+                                autofocus: true,
+                                minlength: 8,
+                                maxlength: 72,
+                                autocomplete: "new-password",
+                                data: {
+                                  password_confirmation_target: "password",
+                                  action: "change->field-validation#validate input->field-validation#validate " \
+                                          "change->password-confirmation#check input->password-confirmation#check"
+                                } %>
+        <small class="error" data-field-validation-message hidden></small>
+      </label>
 
-<%= form_with url: password_path(params[:token]), method: :put do |form| %>
-  <%= form.password_field :password, required: true, autocomplete: "new-password", placeholder: "Enter new password", maxlength: 72 %><br>
-  <%= form.password_field :password_confirmation, required: true, autocomplete: "new-password", placeholder: "Repeat new password", maxlength: 72 %><br>
-  <%= form.submit "Save" %>
+      <label class="label">
+        Confirm new password
+        <%= form.password_field :password_confirmation,
+                                class: "input",
+                                required: true,
+                                maxlength: 72,
+                                autocomplete: "new-password",
+                                data: {
+                                  password_confirmation_target: "confirmation",
+                                  action: "change->password-confirmation#check input->password-confirmation#check"
+                                } %>
+        <small class="error" data-password-confirmation-target="message" hidden></small>
+      </label>
+
+      <div class="flex justify-end gap-2">
+        <%= form.submit "Save", class: "btn btn-primary" %>
+      </div>
+    <% end %>
+  </article>
 <% end %>

@@ -1,22 +1,23 @@
-<%= form_with model: wishlist do |form| %>
-  <label>
+<%= form_with model: wishlist, class: "space-y-5" do |form| %>
+  <label class="label">
     Name
     <%= form.text_field :name,
+                        class: "input",
                         autofocus: true,
                         placeholder: "e.g. Birthday",
                         aria: { invalid: (true if wishlist.errors.include?(:name)) } %>
     <% if wishlist.errors.include?(:name) %>
-      <small><%= wishlist.errors.full_messages_for(:name).to_sentence %></small>
+      <small class="error"><%= wishlist.errors.full_messages_for(:name).to_sentence %></small>
     <% end %>
   </label>
 
-  <label>
-    Description <span class="muted">(optional)</span>
-    <%= form.text_area :description, rows: 3, placeholder: "What is this list for?" %>
+  <label class="label">
+    Description <span class="font-normal text-muted">(optional)</span>
+    <%= form.text_area :description, class: "input", rows: 3, placeholder: "What is this list for?" %>
   </label>
 
-  <div class="actions form-actions">
-    <%= link_to "Cancel", cancel_path, role: "button", class: "outline" %>
-    <%= form.submit %>
+  <div class="flex justify-end gap-2">
+    <%= link_to "Cancel", cancel_path, class: "btn btn-outline" %>
+    <%= form.submit class: "btn btn-primary" %>
   </div>
 <% end %>

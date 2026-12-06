@@ -1,12 +1,12 @@
-<section class="narrow">
+<section class="mx-auto max-w-2xl">
   <%# name_was: if a rename fails validation, @item.name holds the rejected value %>
   <%= render "shared/breadcrumb",
              crumbs: [ [ "Wishlists", wishlists_path ],
                        [ @wishlist.name, @wishlist ],
                        [ @item.name_was, [ @wishlist, @item ] ] ] %>
-  <h1>Edit item</h1>
+  <h1 class="mb-5">Edit item</h1>
 
-  <article>
+  <article class="panel">
     <%= render "form", wishlist: @wishlist, item: @item, cancel_path: [ @wishlist, @item ] %>
   </article>
 </section>

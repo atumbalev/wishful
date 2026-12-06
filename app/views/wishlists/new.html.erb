@@ -1,8 +1,8 @@
-<section class="narrow">
+<section class="mx-auto max-w-2xl">
   <%= render "shared/breadcrumb", crumbs: [ [ "Wishlists", wishlists_path ] ] %>
-  <h1>New wishlist</h1>
+  <h1 class="mb-5">New wishlist</h1>
 
-  <article>
+  <article class="panel">
     <%= render "form", wishlist: @wishlist, cancel_path: wishlists_path %>
   </article>
 </section>
