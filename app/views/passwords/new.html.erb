@@ -1,5 +1,5 @@
-<section class="mx-auto max-w-2xl">
-  <h1 class="mb-5">Forgot your password?</h1>
+<%= render layout: "shared/auth" do %>
+  <h1 class="mb-5 lg:text-4xl">Forgot your password?</h1>
 
   <article class="panel">
     <%= form_with url: passwords_path, class: "space-y-5", data: { controller: "field-validation" } do |form| %>
@@ -25,4 +25,4 @@
   </article>
 
   <p class="mt-4 text-center text-muted">Remembered it? <%= link_to "Sign in", new_session_path, class: "link" %></p>
-</section>
+<% end %>

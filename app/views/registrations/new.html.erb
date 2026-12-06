@@ -1,5 +1,5 @@
-<section class="mx-auto max-w-2xl">
-  <h1 class="mb-5">Sign up</h1>
+<%= render layout: "shared/auth" do %>
+  <h1 class="mb-5 lg:text-4xl">Sign up</h1>
 
   <article class="panel">
     <%# field-validation: live browser messages (email format, min length).
@@ -66,4 +66,4 @@
   </article>
 
   <p class="mt-4 text-center text-muted">Already have an account? <%= link_to "Sign in", new_session_path, class: "link" %></p>
-</section>
+<% end %>
