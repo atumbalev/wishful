@@ -11,3 +11,7 @@ lego:
 book:
   wishlist: birthday
   name: Project Hail Mary
+
+secret:
+  wishlist: other_christmas
+  name: Secret gift

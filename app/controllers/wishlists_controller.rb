@@ -2,21 +2,21 @@ class WishlistsController < ApplicationController
   before_action :set_wishlist, only: %i[ show edit update destroy ]
 
   def index
-    @wishlists = Wishlist.includes(:items) # cards show item counts; load items in one query
+    @wishlists = Current.user.wishlists.includes(:items) # cards show item counts; load items in one query
   end
 
   def show
   end
 
   def new
-    @wishlist = Wishlist.new
+    @wishlist = Current.user.wishlists.new
   end
 
   def edit
   end
 
   def create
-    @wishlist = Wishlist.new(wishlist_params)
+    @wishlist = Current.user.wishlists.new(wishlist_params)
 
     if @wishlist.save
       redirect_to @wishlist, notice: "Wishlist created!"
@@ -44,6 +44,6 @@ class WishlistsController < ApplicationController
   end
 
   def set_wishlist
-    @wishlist = Wishlist.find(params[:id])
+    @wishlist = Current.user.wishlists.find(params[:id])
   end
 end
