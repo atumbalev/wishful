@@ -37,7 +37,7 @@ class ItemsController < ApplicationController
 
   private
   def set_wishlist
-    @wishlist = Wishlist.find(params[:wishlist_id])
+    @wishlist = Current.user.wishlists.find(params[:wishlist_id])
   end
 
   def set_item

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_06_111055) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_06_115627) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -49,9 +49,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_06_111055) do
     t.text "description"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index "lower((name)::text)", name: "index_wishlists_on_lower_name", unique: true
+    t.uuid "user_id", null: false
+    t.index "user_id, lower((name)::text)", name: "index_wishlists_on_user_id_and_lower_name", unique: true
+    t.index ["user_id"], name: "index_wishlists_on_user_id"
   end
 
   add_foreign_key "items", "wishlists"
   add_foreign_key "sessions", "users"
+  add_foreign_key "wishlists", "users"
 end
