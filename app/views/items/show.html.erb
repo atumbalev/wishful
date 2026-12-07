@@ -5,6 +5,7 @@
   <article class="panel mt-3">
     <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
       <h1><%= @item.name %></h1>
+
       <% unless @item.price.nil? %>
         <span class="price-tag px-3.5 py-1 text-base"><%= format_price(@item.price) %></span>
       <% end %>
@@ -28,6 +29,7 @@
 
     <footer class="mt-6 flex gap-2 border-t border-line pt-5">
       <%= link_to "Edit", edit_wishlist_item_path(@wishlist, @item), class: "btn btn-outline" %>
+
       <%= button_to "Delete",
                     [ @wishlist, @item ],
                     method: :delete,

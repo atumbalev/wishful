@@ -3,9 +3,12 @@
   <h1 class="mb-5 lg:text-4xl">Sign in</h1>
 
   <article class="panel">
-    <%# field-validation: live email format check. The password is only `required`:
-        sign-up rules like minlength don't belong here, or a rule change would lock out
-        users whose existing passwords don't meet the new rule. %>
+    <%#
+      field-validation: live email format check. The password is only `required`:
+      sign-up rules like minlength don't belong here, or a rule change would lock out
+      users whose existing passwords don't meet the new rule.
+    %>
+
     <%= form_with url: session_path, class: "space-y-5", data: { controller: "field-validation" } do |form| %>
       <label class="label">
         Email
@@ -39,5 +42,7 @@
 
   <%# Hidden for the MVP: password reset needs email delivery, which isn't set up yet %>
   <%#= link_to "Forgot password?", new_password_path %>
-  <p class="mt-4 text-center text-muted">Don't have an account? <%= link_to "Sign up", new_registration_path, class: "link" %></p>
+  <p class="mt-4 text-center text-muted">
+    Don't have an account? <%= link_to "Sign up", new_registration_path, class: "link" %>
+  </p>
 <% end %>

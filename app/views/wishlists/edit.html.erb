@@ -2,6 +2,7 @@
   <%# name_was: if a rename fails validation, @wishlist.name holds the rejected value %>
   <%= render "shared/breadcrumb",
              crumbs: [ [ "Wishlists", wishlists_path ], [ @wishlist.name_was, @wishlist ] ] %>
+
   <h1 class="mb-5">Edit wishlist</h1>
 
   <article class="panel">
@@ -13,6 +14,7 @@
       <strong>Delete this wishlist</strong><br>
       <span class="text-muted">Its items are deleted too.</span>
     </p>
+
     <div>
       <%= button_to "Delete wishlist",
                     @wishlist,

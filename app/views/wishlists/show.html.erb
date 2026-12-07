@@ -2,9 +2,11 @@
 <div class="mb-8 flex flex-wrap items-start justify-between gap-4">
   <hgroup class="flex-1 basis-80">
     <h1><%= @wishlist.name %></h1>
+
     <% if @wishlist.description.present? %>
       <p class="mt-1"><%= @wishlist.description %></p>
     <% end %>
+
     <% if @wishlist.items.any? %>
       <p class="mt-1.5 text-sm text-muted"><%= wishlist_summary(@wishlist) %></p>
     <% end %>
@@ -22,14 +24,18 @@
       <%= link_to [ @wishlist, item ], class: "card" do %>
         <div class="flex items-start justify-between gap-3">
           <h3 class="text-lg"><%= item.name %></h3>
+
           <% unless item.price.nil? %>
             <span class="price-tag"><%= format_price(item.price) %></span>
           <% end %>
         </div>
+
         <% if item.note.present? %>
           <p class="line-clamp-2 text-muted"><%= item.note %></p>
         <% end %>
+
         <% meta = [ ("Size #{item.size}" if item.size.present?), item_host(item) ].compact %>
+
         <% if meta.any? %>
           <small class="card-meta mt-auto pt-1.5 text-sm text-muted"><%= meta.join(" · ") %></small>
         <% end %>
@@ -39,6 +45,7 @@
 <% else %>
   <div class="rounded-xl border-2 border-dashed border-line-strong px-4 py-12 text-center text-muted">
     <%= render "shared/cat", svg: { class: "mx-auto mb-4 w-28 text-ink" } %>
+
     <p>No items yet. Add the first one with <strong>Add item</strong>.</p>
   </div>
 <% end %>

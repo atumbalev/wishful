@@ -1,11 +1,14 @@
 <!DOCTYPE html>
+
 <html>
   <head>
     <title><%= content_for(:title) || "Wishful" %></title>
+
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="application-name" content="Wishful">
     <meta name="mobile-web-app-capable" content="yes">
+
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
 
@@ -21,13 +24,16 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Poppins:wght@400;500;600&family=Yeseva+One&display=swap"
     >
 
-    <%# Waldorf Astoria, the logo font. From a CDN because its license may not allow
-        publishing the file in our public repo. %>
+    <%#
+      Waldorf Astoria, the logo font. From a CDN because its license may not allow
+      publishing the file in our public repo.
+    %>
     <link rel="stylesheet" href="https://fonts.cdnfonts.com/css/waldorf-astoria">
 
     <%# Tailwind, built from app/assets/tailwind/application.css %>
@@ -48,6 +54,7 @@
         <% if authenticated? %>
           <div class="ml-auto flex items-center gap-3 text-sm">
             <span class="hidden sm:inline"><%= Current.user.email_address %></span>
+
             <%= button_to "Sign out", session_path, method: :delete,
                           class: "btn btn-outline px-3 py-1.5 text-header-ink hover:bg-header-ink/10 focus-visible:outline-header-ink" %>
           </div>

@@ -14,9 +14,11 @@
     <% @wishlists.each do |wishlist| %>
       <%= link_to wishlist, class: "card" do %>
         <h3 class="text-lg"><%= wishlist.name %></h3>
+
         <% if wishlist.description.present? %>
           <p class="line-clamp-2 text-muted"><%= wishlist.description %></p>
         <% end %>
+
         <small class="card-meta mt-auto pt-1.5 text-sm text-muted"><%= wishlist_summary(wishlist) %></small>
       <% end %>
     <% end %>
@@ -24,6 +26,7 @@
 <% else %>
   <div class="rounded-xl border-2 border-dashed border-line-strong px-4 py-12 text-center text-muted">
     <%= render "shared/cat", svg: { class: "mx-auto mb-4 w-28 text-ink" } %>
+
     <p>No wishlists yet. Start one with <strong>New wishlist</strong>.</p>
   </div>
 <% end %>

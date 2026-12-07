@@ -2,7 +2,9 @@
 <nav aria-label="breadcrumb" class="mb-1 text-sm">
   <ul class="flex flex-wrap gap-x-2">
     <% crumbs.each do |label, path| %>
-      <li class="not-first:before:mr-2 not-first:before:text-muted not-first:before:content-['/']"><%= link_to label, path, class: "link" %></li>
+      <li class="not-first:before:mr-2 not-first:before:text-muted not-first:before:content-['/']">
+        <%= link_to label, path, class: "link" %>
+      </li>
     <% end %>
   </ul>
 </nav>
