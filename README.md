@@ -2,8 +2,9 @@
 
 [![CI](https://github.com/atumbalev/wishful/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/atumbalev/wishful/actions/workflows/ci.yml)
 
-Keep track of the gifts you'd love to get. Next up: sharing lists with friends,
-who can secretly reserve what they're buying.
+Keep track of the gifts you'd love to get, and share your lists with friends
+and family through a private link. Next up: letting them secretly reserve what
+they're buying.
 
 **[Try it live →](https://wishful-rzim.onrender.com)** (runs on a free tier, so
 the first load can take up to a minute)
@@ -20,6 +21,9 @@ I'm building this to learn Rails 8 and Hotwire, one feature at a time.
 - **Private accounts:** sign up and manage wishlists only you can see
 - **Detailed items:** add a price, size, shop link and note to each one
 - **Totals at a glance:** see how many items a list has and what they add up to
+- **Share links:** send a list to anyone with a secret link; they can view it
+  without an account but can't change anything. Reset the link to cut off old
+  ones, or stop sharing at any time
 - **Works anywhere:** responsive layout, with light and dark mode
 
 ## Built with
@@ -30,7 +34,7 @@ I'm building this to learn Rails 8 and Hotwire, one feature at a time.
 | **Database** | PostgreSQL, also backing Solid Queue, Solid Cache and Solid Cable |
 | **Frontend** | Hotwire (Turbo + Stimulus), Tailwind CSS, import maps; no Node build step |
 | **Hosting** | Docker on Render, with Postgres on Neon |
-| **CI** | GitHub Actions: tests, RuboCop, Brakeman, dependency audits |
+| **CI/CD** | GitHub Actions: tests, RuboCop, Brakeman, dependency audits; deploys to Render when they all pass on `main` |
 
 ## Run it locally
 
@@ -56,12 +60,19 @@ bin/rails test   # run the test suite
 bin/ci           # also run linting and security checks
 ```
 
+## Deployment
+
+Every push to `main` runs the CI checks. When all of them pass, the `deploy`
+job calls Render's deploy hook with the tested commit, so only green commits
+reach production. Render's own auto-deploy is turned off.
+
 ## Roadmap
 
 - [x] Wishlists and items
 - [x] User accounts
 - [x] Deploy to Render and Neon
-- [ ] Shareable public links
+- [x] Continuous deployment: CI deploys to Render once all checks pass
+- [x] Shareable public links
 - [ ] Wishlist visibility and following friends
 - [ ] Secret gift reservations, hidden from the list's owner
 - [ ] Item categories and saved clothing and shoe sizes
