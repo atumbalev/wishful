@@ -12,7 +12,8 @@
     <% end %>
   </hgroup>
 
-  <div class="flex gap-2">
+  <div class="flex flex-wrap gap-2">
+    <%= render "share", wishlist: @wishlist %>
     <%= link_to "Edit", edit_wishlist_path(@wishlist), class: "btn btn-outline" %>
     <%= link_to "Add item", new_wishlist_item_path(@wishlist), class: "btn btn-primary" %>
   </div>

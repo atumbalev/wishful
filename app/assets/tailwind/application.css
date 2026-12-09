@@ -156,9 +156,24 @@
     @apply rounded-xl border border-line bg-surface p-4 sm:p-6;
   }
 
-  /* A whole card is one link */
+  /* Usually the whole card is one link; the shared page has plain (non-link) cards */
   .card {
-    @apply flex flex-col gap-1.5 rounded-xl border border-line bg-surface p-5 transition-colors hover:border-link;
+    @apply flex flex-col gap-1.5 rounded-xl border border-line bg-surface p-5 transition-colors;
+  }
+
+  a.card {
+    @apply hover:border-link;
+  }
+
+  /* A popover dialog: bottom sheet on phones, centered card on wider screens.
+     Slides/fades in via @starting-style; the dimmed, blurred page is its ::backdrop. */
+  .share-sheet {
+    @apply fixed inset-x-0 top-auto bottom-0 m-0 w-full max-w-none rounded-t-2xl border border-line bg-surface p-5 pb-8 text-ink shadow-2xl;
+    @apply sm:inset-0 sm:m-auto sm:h-fit sm:max-w-md sm:rounded-2xl sm:p-6;
+    @apply translate-y-0 opacity-100 transition-all transition-discrete duration-200 ease-out;
+    @apply starting:open:translate-y-6 starting:open:opacity-0;
+    @apply not-open:translate-y-6 not-open:opacity-0;
+    @apply backdrop:bg-black/40 backdrop:backdrop-blur-[2px];
   }
 
   .price-tag {
