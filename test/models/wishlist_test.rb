@@ -84,4 +84,64 @@ class WishlistTest < ActiveSupport::TestCase
       users(:two).wishlists.new(name: @wishlist.name).save!(validate: false)
     end
   end
+
+  # sharing
+
+  test "a new wishlist isn't shared" do
+    assert_not @wishlist.shared?
+    assert_nil @wishlist.share_token
+  end
+
+  test "share! saves a #{Wishlist::SHARE_TOKEN_LENGTH}-character token" do
+    @wishlist.share!
+
+    assert @wishlist.reload.shared?
+    assert_equal Wishlist::SHARE_TOKEN_LENGTH, @wishlist.share_token.length
+  end
+
+  test "share! on a shared wishlist replaces the token" do
+    @wishlist.share!
+    old_token = @wishlist.share_token
+
+    @wishlist.share!
+
+    assert_not_equal old_token, @wishlist.reload.share_token
+  end
+
+  test "unshare! clears the token" do
+    @wishlist.share!
+
+    @wishlist.unshare!
+
+    assert_not @wishlist.reload.shared?
+    assert_nil @wishlist.share_token
+  end
+
+  test "database rejects two wishlists with the same token" do
+    @wishlist.share!
+    other = wishlists(:christmas)
+
+    assert_raises(ActiveRecord::RecordNotUnique) do
+      other.update_column(:share_token, @wishlist.share_token)
+    end
+  end
+
+  test "sharing works even when the wishlist is invalid for another reason" do
+    @wishlist.update_column(:name, "a" * 120) # e.g. saved before the length limit existed
+
+    @wishlist.share!
+    assert @wishlist.reload.shared?
+
+    @wishlist.unshare!
+    assert_not @wishlist.reload.shared?
+  end
+
+  # items
+
+  test "items come back oldest first" do
+    newer = @wishlist.items.create!(name: "Newer", created_at: 1.minute.from_now)
+    older = @wishlist.items.create!(name: "Older", created_at: 1.day.ago)
+
+    assert_equal [ older, newer ], @wishlist.items.reload.to_a.values_at(0, -1)
+  end
 end
