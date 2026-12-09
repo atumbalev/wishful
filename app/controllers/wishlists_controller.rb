@@ -39,11 +39,11 @@ class WishlistsController < ApplicationController
   end
 
   private
-  def wishlist_params
-    params.expect(wishlist: [ :name, :description ])
-  end
+    def wishlist_params
+      params.expect(wishlist: [ :name, :description ])
+    end
 
-  def set_wishlist
-    @wishlist = Current.user.wishlists.find(params[:id])
-  end
+    def set_wishlist
+      @wishlist = Current.user.wishlists.find(params[:id])
+    end
 end

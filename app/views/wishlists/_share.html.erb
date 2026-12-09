@@ -1,0 +1,104 @@
+<%#
+  Share button + share dialog. The dialog uses the HTML popover API, so opening,
+  closing, Esc and click-outside work without JavaScript; the share controller only
+  copies the link, opens the phone's share sheet, and reopens the dialog after
+  a link is created (?share=open).
+%>
+<div class="contents"
+     data-controller="share"
+     data-share-url-value="<%= shared_wishlist_url(wishlist.share_token) if wishlist.shared? %>"
+     data-share-title-value="<%= wishlist.name %>">
+  <button type="button" popovertarget="share-dialog" class="btn btn-outline gap-2">
+    <%= render "wishlists/share_icon", name: :link %>
+    <%= wishlist.shared? ? "Shared" : "Share" %>
+  </button>
+
+  <div id="share-dialog"
+       popover
+       data-share-target="dialog"
+       aria-labelledby="share-dialog-title"
+       class="share-sheet">
+    <div class="flex items-start justify-between gap-4">
+      <div class="min-w-0">
+        <h2 id="share-dialog-title" class="truncate text-2xl">Share “<%= wishlist.name %>”</h2>
+        <p class="mt-1 text-sm text-muted">
+          <% if wishlist.shared? %>
+            Anyone with the link can view this list. No account needed.
+          <% else %>
+            Only you can see this list right now.
+          <% end %>
+        </p>
+      </div>
+
+      <button type="button"
+              popovertarget="share-dialog"
+              popovertargetaction="hide"
+              class="-mt-1 -mr-2 rounded-full p-2 text-muted transition-colors hover:bg-ink/10 hover:text-ink"
+              aria-label="Close">
+        <%= render "wishlists/share_icon", name: :close %>
+      </button>
+    </div>
+
+    <% if wishlist.shared? %>
+      <%# The link in a pill, with the copy button inside it %>
+      <div class="mt-5 flex items-center gap-2 rounded-full border border-line bg-page p-1.5 pl-4 focus-within:border-link">
+        <%= render "wishlists/share_icon", name: :link, class: "shrink-0 text-muted" %>
+
+        <label class="min-w-0 flex-1">
+          <span class="sr-only">Share link</span>
+          <input type="text"
+                 readonly
+                 value="<%= shared_wishlist_url(wishlist.share_token) %>"
+                 class="w-full truncate bg-transparent text-sm outline-none"
+                 data-share-target="source"
+                 data-action="focus->share#select">
+        </label>
+
+        <button type="button"
+                class="btn btn-primary shrink-0 gap-1.5 rounded-full px-4 py-1.5 text-sm"
+                data-action="share#copy">
+          <span data-share-target="copyIcon"><%= render "wishlists/share_icon", name: :copy %></span>
+          <span data-share-target="copiedIcon" hidden><%= render "wishlists/share_icon", name: :check %></span>
+          <span data-share-target="copyLabel">Copy</span>
+        </button>
+      </div>
+
+      <%# Shown only where the browser has a native share sheet (phones, Safari) %>
+      <button type="button"
+              class="btn btn-outline mt-3 w-full gap-2 rounded-full"
+              data-share-target="nativeButton"
+              data-action="share#native"
+              hidden>
+        <%= render "wishlists/share_icon", name: :share %>
+        Send via…
+      </button>
+
+      <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-line pt-4 text-sm">
+        <%= link_to shared_wishlist_path(wishlist.share_token),
+                    target: "_blank", rel: "noopener",
+                    class: "inline-flex items-center gap-1.5 font-medium text-ink hover:text-link" do %>
+          Preview <span aria-hidden="true">↗</span>
+        <% end %>
+
+        <%= button_to "Reset link", wishlist_share_path(wishlist),
+                      class: "cursor-pointer font-medium text-ink hover:text-link",
+                      form: { data: { turbo_confirm: "Make a new link? The old one will stop working." } } %>
+
+        <%= button_to "Stop sharing", wishlist_share_path(wishlist),
+                      method: :delete,
+                      class: "cursor-pointer font-medium text-danger hover:underline",
+                      form: { class: "ml-auto", data: { turbo_confirm: "Stop sharing? The link will stop working." } } %>
+      </div>
+    <% else %>
+      <div class="mt-6 rounded-xl bg-page px-4 py-6 text-center">
+        <%= render "shared/cat", svg: { class: "mx-auto mb-4 w-20 text-ink" } %>
+        <p class="text-sm text-muted">Create a link to send this list to friends and family.</p>
+
+        <%= button_to wishlist_share_path(wishlist), class: "btn btn-primary mt-4 gap-2 rounded-full px-5" do %>
+          <%= render "wishlists/share_icon", name: :link %>
+          Create link
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+</div>
