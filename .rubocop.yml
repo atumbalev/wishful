@@ -6,3 +6,21 @@ inherit_gem: { rubocop-rails-omakase: rubocop.yml }
 # # Use `[a, [b, c]]` not `[ a, [ b, c ] ]`
 # Layout/SpaceInsideArrayLiteralBrackets:
 #   Enabled: false
+
+# Line up `end` with its `def` / `if` / `do` so the formatter fixes misindented ends
+Layout/DefEndAlignment:
+  Enabled: true
+Layout/EndAlignment:
+  Enabled: true
+
+# Omakase turns off body indentation; turn it back on so the formatter fixes it.
+# indented_internal_methods = Rails style: methods under `private` get one extra level.
+Layout/IndentationWidth:
+  Enabled: true
+Layout/IndentationConsistency:
+  Enabled: true
+  EnforcedStyle: indented_internal_methods
+Layout/BlockAlignment:
+  Enabled: true
+Layout/AccessModifierIndentation:
+  Enabled: true
