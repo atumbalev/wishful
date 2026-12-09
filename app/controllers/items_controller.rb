@@ -1,5 +1,5 @@
 class ItemsController < ApplicationController
-  before_action :set_wishlist
+  include WishlistScoped
   before_action :set_item, except: %i[new create]
 
   def new
@@ -36,15 +36,11 @@ class ItemsController < ApplicationController
   end
 
   private
-  def set_wishlist
-    @wishlist = Current.user.wishlists.find(params[:wishlist_id])
-  end
+    def set_item
+      @item = @wishlist.items.find(params[:id])
+    end
 
-  def set_item
-    @item = @wishlist.items.find(params[:id])
-  end
-
-  def item_params
-    params.expect(item: [ :name, :url, :price, :size, :note ])
-  end
+    def item_params
+      params.expect(item: [ :name, :url, :price, :size, :note ])
+    end
 end

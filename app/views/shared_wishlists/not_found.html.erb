@@ -1,0 +1,16 @@
+<% content_for :title, "Link not found · Wishful" %>
+
+<% content_for :head do %>
+  <meta name="robots" content="noindex, nofollow">
+<% end %>
+
+<section class="panel mx-auto max-w-md text-center">
+  <%= render "shared/cat", svg: { class: "mx-auto mb-5 w-28 text-ink" } %>
+
+  <h1>This link doesn't work</h1>
+
+  <p class="mt-3 text-muted">
+    The wishlist may no longer be shared, or the link has changed.
+    Ask the person who sent it to you for a new one.
+  </p>
+</section>

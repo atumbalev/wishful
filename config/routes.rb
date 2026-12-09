@@ -5,7 +5,9 @@ Rails.application.routes.draw do
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
   resources :wishlists do
     resources :items, except: %i[index]
+    resource :share, only: %i[create destroy]
   end
+  get "shared/:token", to: "shared_wishlists#show", as: :shared_wishlist
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
   # Can be used by load balancers and uptime monitors to verify that the app is live.

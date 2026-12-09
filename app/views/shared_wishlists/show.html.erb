@@ -1,0 +1,58 @@
+<% content_for :title, "#{@wishlist.name} · Wishful" %>
+
+<%# The link is semi-secret: keep it out of search engines %>
+<% content_for :head do %>
+  <meta name="robots" content="noindex, nofollow">
+<% end %>
+
+<hgroup class="mb-8">
+  <h1><%= @wishlist.name %></h1>
+
+  <% if @wishlist.description.present? %>
+    <p class="mt-1"><%= @wishlist.description %></p>
+  <% end %>
+
+  <% if @wishlist.items.any? %>
+    <p class="mt-1.5 text-sm text-muted"><%= wishlist_summary(@wishlist) %></p>
+  <% end %>
+</hgroup>
+
+<% if @wishlist.items.any? %>
+  <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <% @wishlist.items.each do |item| %>
+      <%# Not a link: item pages need a login. Everything a visitor needs is on the card. %>
+      <article class="card">
+        <div class="flex items-start justify-between gap-3">
+          <h3 class="text-lg"><%= item.name %></h3>
+
+          <% unless item.price.nil? %>
+            <span class="price-tag"><%= format_price(item.price) %></span>
+          <% end %>
+        </div>
+
+        <% if item.size.present? %>
+          <p class="text-sm"><span class="text-muted">Size</span> <strong><%= item.size %></strong></p>
+        <% end %>
+
+        <% if item.note.present? %>
+          <div class="space-y-2 text-muted"><%= simple_format(item.note) %></div>
+        <% end %>
+
+        <% if (host = item_host(item)) %>
+          <%# noreferrer: otherwise the shop sees this secret page's URL in the Referer header %>
+          <%= link_to "View on #{host} ↗",
+                      shop_url(item),
+                      target: "_blank",
+                      rel: "noopener noreferrer",
+                      class: "link mt-auto pt-1.5 text-sm" %>
+        <% end %>
+      </article>
+    <% end %>
+  </div>
+<% else %>
+  <div class="rounded-xl border-2 border-dashed border-line-strong px-4 py-12 text-center text-muted">
+    <%= render "shared/cat", svg: { class: "mx-auto mb-4 w-28 text-ink" } %>
+
+    <p>This wishlist is empty for now. Check back later!</p>
+  </div>
+<% end %>
